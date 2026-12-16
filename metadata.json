@@ -1,0 +1,6 @@
+{
+  "name": "MinnaStudy",
+  "description": "Offline-first JLPT N5-N4 Japanese study app covering the complete Minna no Nihongo I & II curriculum with conversational Burmese explanations.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
