@@ -3,13 +3,17 @@ name: Build MinnaStudy Android
 on:
   push:
     branches: [ main, master ]
+    tags: [ 'v*' ]
   pull_request:
     branches: [ main, master ]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
-    name: Test & Build APK
+    name: Test & Build Full Release APK / AAB
     runs-on: ubuntu-latest
 
     steps:
@@ -48,8 +52,49 @@ jobs:
       - name: Run unit tests
         run: ./gradlew :app:testDebugUnitTest --tests "com.example.CurriculumIntegrityTest" --tests "com.example.ExampleUnitTest" --no-daemon
 
-      - name: Build Debug APK
-        run: ./gradlew :app:assembleDebug --no-daemon
+      - name: Prepare release keystore
+        env:
+          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          KEYSTORE_FILE="${{ runner.temp }}/my-upload-key.jks"
+          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$KEYSTORE_FILE"
+            echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$STORE_PASSWORD" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$KEY_PASSWORD" >> "$GITHUB_ENV"
+            echo "Using repository signing secrets for release build."
+          else
+            CI_PASS="$(openssl rand -hex 16)"
+            keytool -genkeypair -v -keystore "$KEYSTORE_FILE" \
+              -storepass "$CI_PASS" -alias upload -keypass "$CI_PASS" \
+              -keyalg RSA -keysize 2048 -validity 3650 \
+              -dname "CN=MinnaStudy,O=MinnaStudy,C=MM"
+            echo "KEYSTORE_PATH=$KEYSTORE_FILE" >> "$GITHUB_ENV"
+            echo "STORE_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
+            echo "KEY_PASSWORD=$CI_PASS" >> "$GITHUB_ENV"
+            echo "::notice::RELEASE_KEYSTORE_BASE64 secret not configured; signed Release APK/AAB with an ephemeral CI key (for Play Store updates later, configure GitHub Secrets)."
+          fi
+
+      - name: Build Full Release APK & AAB (and Debug APK)
+        run: |
+          ./gradlew :app:assembleDebug :app:assembleRelease :app:bundleRelease --no-daemon
+          rm -f "$KEYSTORE_PATH"
+
+      - name: Upload Release APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: minnastudy-release-apk
+          path: app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
+
+      - name: Upload Release AAB (Play Store Bundle)
+        uses: actions/upload-artifact@v4
+        with:
+          name: minnastudy-release-aab
+          path: app/build/outputs/bundle/release/*.aab
+          if-no-files-found: error
 
       - name: Upload Debug APK
         uses: actions/upload-artifact@v4
@@ -58,28 +103,11 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
 
-      - name: Build & Upload Signed Release APK/AAB (optional)
-        env:
-          RELEASE_KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
-          STORE_PASSWORD: ${{ secrets.STORE_PASSWORD }}
-          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
-          KEYSTORE_PATH: ${{ github.workspace }}/my-upload-key.jks
-        run: |
-          if [ -n "$RELEASE_KEYSTORE_BASE64" ] && [ -n "$STORE_PASSWORD" ] && [ -n "$KEY_PASSWORD" ]; then
-            echo "$RELEASE_KEYSTORE_BASE64" | tr -d '\r\n' | base64 -d > "$KEYSTORE_PATH"
-            ./gradlew :app:assembleRelease :app:bundleRelease --no-daemon
-            rm -f "$KEYSTORE_PATH"
-            echo "HAS_RELEASE=true" >> "$GITHUB_ENV"
-          else
-            echo "Release signing secrets not set; skipping release build."
-          fi
-
-      - name: Upload Release APK & AAB
-        if: env.HAS_RELEASE == 'true'
-        uses: actions/upload-artifact@v4
+      - name: Publish GitHub Release (on version tag push v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
         with:
-          name: minnastudy-release-artifacts
-          path: |
+          files: |
             app/build/outputs/apk/release/*.apk
             app/build/outputs/bundle/release/*.aab
-          if-no-files-found: error
+          generate_release_notes: true
