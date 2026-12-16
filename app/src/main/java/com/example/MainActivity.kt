@@ -13,13 +13,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.MenuBook
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
 import androidx.compose.material.icons.filled.Bookmarks
 import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.filled.MenuBook
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.outlined.Bookmarks
 import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.MenuBook
 import androidx.compose.material.icons.outlined.Search
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
@@ -59,7 +59,7 @@ private sealed class TopTab(
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    data object Chapters : TopTab("chapters", "သင်ခန်းစာ", Icons.Filled.MenuBook, Icons.Outlined.MenuBook)
+    data object Chapters : TopTab("chapters", "သင်ခန်းစာ", Icons.AutoMirrored.Filled.MenuBook, Icons.AutoMirrored.Outlined.MenuBook)
     data object Search : TopTab("search", "ရှာဖွေရန်", Icons.Filled.Search, Icons.Outlined.Search)
     data object Bookmarks : TopTab("bookmarks", "မှတ်စု", Icons.Filled.Bookmarks, Icons.Outlined.Bookmarks)
     data object Extras : TopTab("extras", "အထွေထွေ", Icons.Filled.Extension, Icons.Outlined.Extension)
@@ -287,6 +287,7 @@ fun MinnaStudyAppShell(viewModel: StudyViewModel) {
                                         viewModel.toggleBookmark(id, type, chNum, titleJp, sub, mm)
                                     },
                                     onPlayAudio = viewModel::playAudio,
+                                    onPlayDialogue = viewModel::playDialogue,
                                     onReplayAudio = viewModel::replayAudio,
                                     onSpeedChange = viewModel::setPlaybackSpeed,
                                     onReportBug = { title, details ->

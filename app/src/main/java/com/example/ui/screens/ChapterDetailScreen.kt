@@ -22,6 +22,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.outlined.BookmarkBorder
@@ -31,7 +32,6 @@ import androidx.compose.material.icons.outlined.Lightbulb
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.VolumeUp
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -91,6 +91,7 @@ fun ChapterDetailScreen(
     onToggleSectionDone: (String) -> Unit,
     onToggleBookmark: (id: String, type: String, titleJp: String, sub: String, mm: String) -> Unit,
     onPlayAudio: (slotId: String, rawName: String?, fallbackJp: String) -> Unit,
+    onPlayDialogue: (slotId: String, rawName: String?, lines: List<Pair<String, String>>) -> Unit,
     onReplayAudio: () -> Unit,
     onSpeedChange: (Float) -> Unit,
     onReportBug: (title: String, details: String) -> Unit
@@ -263,14 +264,16 @@ fun ChapterDetailScreen(
                         preferences = preferences,
                         bookmarkedIds = bookmarkedIds,
                         onToggleDone = { onToggleSectionDone("GRAMMAR") },
-                        onToggleBookmark = onToggleBookmark
+                        onToggleBookmark = onToggleBookmark,
+                        onSpeakSentence = { id, jp -> onPlayAudio(id, null, jp) }
                     )
 
                     2 -> PracticeTabContent(
                         chapter = chapter,
                         isSectionDone = progress?.practiceDone == true,
                         preferences = preferences,
-                        onToggleDone = { onToggleSectionDone("PRACTICE") }
+                        onToggleDone = { onToggleSectionDone("PRACTICE") },
+                        onSpeakSentence = { id, jp -> onPlayAudio(id, null, jp) }
                     )
 
                     3 -> ConversationMediaTabContent(
@@ -280,6 +283,7 @@ fun ChapterDetailScreen(
                         audioState = audioState,
                         onToggleDone = { onToggleSectionDone("KAIWA") },
                         onPlayAudio = onPlayAudio,
+                        onPlayDialogue = onPlayDialogue,
                         onReplayAudio = onReplayAudio,
                         onSpeedChange = onSpeedChange
                     )
@@ -476,7 +480,7 @@ private fun VocabCard(
                     }
                     IconButton(onClick = onSpeak) {
                         Icon(
-                            imageVector = Icons.Outlined.VolumeUp,
+                            imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
                             contentDescription = "Listen vocabulary pronunciation",
                             modifier = Modifier.size(20.dp),
                             tint = MaterialTheme.colorScheme.primary
@@ -549,7 +553,8 @@ private fun GrammarTabContent(
     preferences: StudyPreferences,
     bookmarkedIds: Set<String>,
     onToggleDone: () -> Unit,
-    onToggleBookmark: (id: String, type: String, titleJp: String, sub: String, mm: String) -> Unit
+    onToggleBookmark: (id: String, type: String, titleJp: String, sub: String, mm: String) -> Unit,
+    onSpeakSentence: (id: String, jpPlain: String) -> Unit
 ) {
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
@@ -559,7 +564,7 @@ private fun GrammarTabContent(
         item {
             SectionHeaderCard(
                 titleMm = "文型・例文・文法 • ဝါကျပုံစံနှင့် သဒ္ဒါ",
-                subtitleMm = "ဝါကျတစ်ကြောင်းချင်းစီရှိ မျက်လုံးပုံ/ဘာသာပြန်ခလုတ်ကို နှိပ်ပြီး ကိုယ်တိုင်စစ်ဆေးနိုင်ပါသည်။",
+                subtitleMm = "ဝါကျတစ်ကြောင်းချင်းစီရှိ မျက်လုံးပုံ/ဘာသာပြန်/အသံခလုတ်ကို နှိပ်ပြီး ကိုယ်တိုင်စစ်ဆေးနိုင်ပါသည်။",
                 isDone = isSectionDone,
                 onToggleDone = onToggleDone,
                 testTag = "done_grammar_btn"
@@ -588,6 +593,7 @@ private fun GrammarTabContent(
                             globalShowFurigana = preferences.showFurigana,
                             globalShowMyanmar = preferences.showMyanmar,
                             badgeText = "文型",
+                            onSpeak = { onSpeakSentence("bunkei_${s.id}", FuriganaParser.stripFurigana(s.jpRuby)) },
                             testTagPrefix = "bunkei_${s.id}"
                         )
                     }
@@ -617,6 +623,7 @@ private fun GrammarTabContent(
                             globalShowFurigana = preferences.showFurigana,
                             globalShowMyanmar = preferences.showMyanmar,
                             badgeText = "例文",
+                            onSpeak = { onSpeakSentence("reibun_${s.id}", FuriganaParser.stripFurigana(s.jpRuby)) },
                             testTagPrefix = "reibun_${s.id}"
                         )
                     }
@@ -738,7 +745,8 @@ private fun PracticeTabContent(
     chapter: ChapterData,
     isSectionDone: Boolean,
     preferences: StudyPreferences,
-    onToggleDone: () -> Unit
+    onToggleDone: () -> Unit,
+    onSpeakSentence: (id: String, jpPlain: String) -> Unit
 ) {
     LazyColumn(
         contentPadding = PaddingValues(16.dp),
@@ -833,6 +841,7 @@ private fun PracticeTabContent(
                                 meaningMm = "${line.speakerMm}: ${line.mm}",
                                 globalShowFurigana = preferences.showFurigana,
                                 globalShowMyanmar = preferences.showMyanmar,
+                                onSpeak = { onSpeakSentence("rc_${itemC.id}_$idx", FuriganaParser.stripFurigana(line.jpRuby)) },
                                 testTagPrefix = "rc_${itemC.id}_$idx"
                             )
                         }
@@ -926,11 +935,15 @@ private fun ConversationMediaTabContent(
     audioState: AudioUiState,
     onToggleDone: () -> Unit,
     onPlayAudio: (slotId: String, rawName: String?, fallbackJp: String) -> Unit,
+    onPlayDialogue: (slotId: String, rawName: String?, lines: List<Pair<String, String>>) -> Unit,
     onReplayAudio: () -> Unit,
     onSpeedChange: (Float) -> Unit
 ) {
-    val fullKaiwaText = remember(chapter) {
-        chapter.kaiwa.lines.joinToString("。") { FuriganaParser.stripFurigana(it.jpRuby) }
+    val dialoguePairs = remember(chapter) {
+        chapter.kaiwa.lines.map { it.speakerMm to FuriganaParser.stripFurigana(it.jpRuby) }
+    }
+    val fullKaiwaText = remember(dialoguePairs) {
+        dialoguePairs.joinToString("。") { it.second }
     }
     val audioSlot = chapter.mediaSlots.firstOrNull { it.id == chapter.kaiwa.audioSlotId }
 
@@ -958,7 +971,7 @@ private fun ConversationMediaTabContent(
                 audioState = audioState,
                 currentSpeed = preferences.playbackSpeed,
                 onPlayPause = {
-                    onPlayAudio(chapter.kaiwa.audioSlotId, audioSlot?.bundledRawName, fullKaiwaText)
+                    onPlayDialogue(chapter.kaiwa.audioSlotId, audioSlot?.bundledRawName, dialoguePairs)
                 },
                 onReplay = onReplayAudio,
                 onSpeedChange = onSpeedChange
@@ -967,7 +980,7 @@ private fun ConversationMediaTabContent(
 
         val illustrationSlots = chapter.mediaSlots.filter { it.type == com.example.model.MediaType.ILLUSTRATION }
         items(illustrationSlots, key = { it.id }) { slot ->
-            IllustrationSlotCard(slot = slot)
+            IllustrationSlotCard(slot = slot, chapterNumber = chapter.chapterNumber)
         }
 
         item {
@@ -981,9 +994,20 @@ private fun ConversationMediaTabContent(
 
         items(chapter.kaiwa.lines.indices.toList(), key = { "kaiwa_line_$it" }) { index ->
             val line = chapter.kaiwa.lines[index]
+            val isSpeakingLine = audioState.activeSlotId == chapter.kaiwa.audioSlotId &&
+                audioState.activeDialogueLineIndex == index
             Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                colors = CardDefaults.cardColors(
+                    containerColor = if (isSpeakingLine) {
+                        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                    } else {
+                        MaterialTheme.colorScheme.surface
+                    }
+                ),
+                border = BorderStroke(
+                    width = if (isSpeakingLine) 1.5.dp else 1.dp,
+                    color = if (isSpeakingLine) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
+                )
             ) {
                 Column(modifier = Modifier.padding(14.dp)) {
                     StudySentenceBlock(
@@ -992,6 +1016,13 @@ private fun ConversationMediaTabContent(
                         globalShowFurigana = preferences.showFurigana,
                         globalShowMyanmar = preferences.showMyanmar,
                         badgeText = "${line.speakerJp} (${line.speakerMm})",
+                        onSpeak = {
+                            onPlayAudio(
+                                "kaiwa_line_${chapter.chapterNumber}_$index",
+                                null,
+                                FuriganaParser.stripFurigana(line.jpRuby)
+                            )
+                        },
                         testTagPrefix = "kaiwa_${chapter.chapterNumber}_$index"
                     )
                 }

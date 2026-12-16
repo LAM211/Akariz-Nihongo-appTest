@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -110,6 +111,7 @@ fun StudySentenceBlock(
     modifier: Modifier = Modifier,
     noteMm: String = "",
     badgeText: String? = null,
+    onSpeak: (() -> Unit)? = null,
     testTagPrefix: String = "sentence"
 ) {
     var localFuriganaOverride by remember(globalShowFurigana, jpRuby) {
@@ -151,6 +153,19 @@ fun StudySentenceBlock(
             }
 
             Row(verticalAlignment = Alignment.CenterVertically) {
+                if (onSpeak != null) {
+                    IconButton(
+                        onClick = onSpeak,
+                        modifier = Modifier.testTag("${testTagPrefix}_speak")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Outlined.VolumeUp,
+                            contentDescription = "Listen to Japanese sentence",
+                            modifier = Modifier.size(18.dp),
+                            tint = MaterialTheme.colorScheme.primary
+                        )
+                    }
+                }
                 IconButton(
                     onClick = { localFuriganaOverride = !effectiveFurigana },
                     modifier = Modifier.testTag("${testTagPrefix}_toggle_furigana")

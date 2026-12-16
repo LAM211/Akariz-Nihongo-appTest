@@ -156,6 +156,15 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         )
     }
 
+    fun playDialogue(slotId: String, rawAssetName: String?, lines: List<Pair<String, String>>) {
+        audioController.playDialogueSequence(
+            slotId = slotId,
+            rawAssetName = rawAssetName,
+            lines = lines,
+            speed = preferences.value.playbackSpeed
+        )
+    }
+
     fun replayAudio() {
         audioController.replay(preferences.value.playbackSpeed)
     }
