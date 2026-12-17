@@ -1,5 +1,6 @@
 package com.example.ui.components
 
+import android.content.Context
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -16,10 +17,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -51,16 +54,31 @@ private fun sceneForChapter(chapterNumber: Int): SceneStoryType = when (chapterN
     else -> SceneStoryType.COMMUNITY_CLASS
 }
 
+private fun sceneDrawableName(scene: SceneStoryType): String = when (scene) {
+    SceneStoryType.GREETING_BOW -> "img_scene_greeting_1797491469176"
+    SceneStoryType.CAFE_SHOPPING -> "img_scene_cafe_shop_1797493416189"
+    SceneStoryType.STATION_TRAVEL -> "img_scene_station_travel_1797493417027"
+    SceneStoryType.DESK_OFFICE -> "img_scene_office_desk_1797493417238"
+    SceneStoryType.HOME_NEIGHBORHOOD -> "img_scene_home_gift_1797493416295"
+    SceneStoryType.OUTDOORS_SEASON -> "img_scene_outdoors_season_1797493454252"
+    SceneStoryType.CLINIC_CARE -> "img_scene_clinic_care_1797493453545"
+    SceneStoryType.COMMUNITY_CLASS -> "img_scene_classroom_study_1797493454944"
+}
+
 @DrawableRes
-private fun sceneDrawableRes(scene: SceneStoryType): Int = when (scene) {
-    SceneStoryType.GREETING_BOW -> R.drawable.img_scene_greeting_1797491469176
-    SceneStoryType.CAFE_SHOPPING -> R.drawable.img_scene_cafe_shop_1797493416189
-    SceneStoryType.STATION_TRAVEL -> R.drawable.img_scene_station_travel_1797493417027
-    SceneStoryType.DESK_OFFICE -> R.drawable.img_scene_office_desk_1797493417238
-    SceneStoryType.HOME_NEIGHBORHOOD -> R.drawable.img_scene_home_gift_1797493416295
-    SceneStoryType.OUTDOORS_SEASON -> R.drawable.img_scene_outdoors_season_1797493454252
-    SceneStoryType.CLINIC_CARE -> R.drawable.img_scene_clinic_care_1797493453545
-    SceneStoryType.COMMUNITY_CLASS -> R.drawable.img_scene_classroom_study_1797493454944
+private fun resolveSceneDrawableRes(context: Context, scene: SceneStoryType): Int {
+    val primaryId = context.resources.getIdentifier(
+        sceneDrawableName(scene),
+        "drawable",
+        context.packageName
+    )
+    if (primaryId != 0) return primaryId
+    val communityId = context.resources.getIdentifier(
+        "img_scene_classroom_study_1797493454944",
+        "drawable",
+        context.packageName
+    )
+    return if (communityId != 0) communityId else R.drawable.img_hero_study
 }
 
 @Composable
@@ -69,11 +87,12 @@ fun ChapterVisualDiagram(
     slot: MediaSlot,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val primary = MaterialTheme.colorScheme.primary
     val surfaceContainer = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.30f)
     val onSurface = MaterialTheme.colorScheme.onSurface
     val scene = sceneForChapter(chapterNumber)
-    val drawableId = sceneDrawableRes(scene)
+    val drawableId = remember(scene) { resolveSceneDrawableRes(context, scene) }
 
     Column(
         modifier = modifier
