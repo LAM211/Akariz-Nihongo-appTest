@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -37,16 +38,15 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.ScrollableTabRow
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
@@ -58,8 +58,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.local.BookmarkEntity
@@ -101,11 +103,11 @@ fun ChapterDetailScreen(
     var selectedTab by remember { mutableIntStateOf(0) }
     var showBugDialog by remember { mutableStateOf(false) }
     val bookmarkedIds = remember(bookmarks) { bookmarks.map { it.id }.toSet() }
-    val tabs = listOf(
-        "言葉 ဝေါဟာရ",
-        "文型・文法 သဒ္ဒါ",
-        "練習 လေ့ကျင့်ခန်း",
-        "会話・読解 စကားပြော"
+    val sectionTabs = listOf(
+        Triple("言葉", "ဝေါဟာရ", progress?.vocabDone == true),
+        Triple("文法", "သဒ္ဒါ", progress?.grammarDone == true),
+        Triple("練習", "လေ့ကျင့်", progress?.practiceDone == true),
+        Triple("会話", "စကားပြော", progress?.conversationDone == true)
     )
 
     Scaffold(
@@ -115,14 +117,16 @@ fun ChapterDetailScreen(
                     Column {
                         Text(
                             text = "第${chapter.chapterNumber}課 • ${chapter.jlptLevel.label}",
-                            style = MaterialTheme.typography.titleMedium
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.Bold
                         )
                         Text(
                             text = chapter.titleMm,
                             fontFamily = MyanmarFontFamily,
-                            style = MaterialTheme.typography.bodyMedium,
+                            style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
                 },
@@ -138,6 +142,50 @@ fun ChapterDetailScreen(
                     }
                 },
                 actions = {
+                    FilledTonalIconButton(
+                        onClick = onToggleGlobalFurigana,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = if (preferences.showFurigana) {
+                                MaterialTheme.colorScheme.primaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            },
+                            contentColor = if (preferences.showFurigana) {
+                                MaterialTheme.colorScheme.onPrimaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        ),
+                        modifier = Modifier.testTag("detail_toggle_furigana")
+                    ) {
+                        Icon(
+                            imageVector = if (preferences.showFurigana) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
+                            contentDescription = if (preferences.showFurigana) "Hide Furigana" else "Show Furigana",
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    FilledTonalIconButton(
+                        onClick = onToggleGlobalMyanmar,
+                        colors = IconButtonDefaults.filledTonalIconButtonColors(
+                            containerColor = if (preferences.showMyanmar) {
+                                MaterialTheme.colorScheme.secondaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
+                            },
+                            contentColor = if (preferences.showMyanmar) {
+                                MaterialTheme.colorScheme.onSecondaryContainer
+                            } else {
+                                MaterialTheme.colorScheme.onSurfaceVariant
+                            }
+                        ),
+                        modifier = Modifier.testTag("detail_toggle_myanmar")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Outlined.Translate,
+                            contentDescription = if (preferences.showMyanmar) "Hide Burmese" else "Show Burmese",
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
                     IconButton(
                         onClick = { showBugDialog = true },
                         modifier = Modifier.testTag("chapter_bug_button")
@@ -157,74 +205,93 @@ fun ChapterDetailScreen(
                 .padding(innerPadding),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            // Study Toggle Control Bar
+            // Clean, Spacious 4-Pill Section Switcher
             Surface(
-                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
+                color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f),
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
+                Box(
+                    modifier = Modifier.fillMaxWidth(),
+                    contentAlignment = Alignment.Center
                 ) {
-                    FilterChip(
-                        selected = preferences.showFurigana,
-                        onClick = onToggleGlobalFurigana,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = if (preferences.showFurigana) Icons.Outlined.Visibility else Icons.Outlined.VisibilityOff,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = if (preferences.showFurigana) "Furigana ဖွင့်" else "Furigana ပိတ်",
-                                fontFamily = MyanmarFontFamily
-                            )
-                        },
-                        modifier = Modifier.testTag("detail_toggle_furigana")
-                    )
-                    FilterChip(
-                        selected = preferences.showMyanmar,
-                        onClick = onToggleGlobalMyanmar,
-                        leadingIcon = {
-                            Icon(
-                                imageVector = Icons.Outlined.Translate,
-                                contentDescription = null,
-                                modifier = Modifier.size(18.dp)
-                            )
-                        },
-                        label = {
-                            Text(
-                                text = if (preferences.showMyanmar) "မြန်မာ ဖွင့်" else "မြန်မာ ပိတ်",
-                                fontFamily = MyanmarFontFamily
-                            )
-                        },
-                        modifier = Modifier.testTag("detail_toggle_myanmar")
-                    )
-                }
-            }
-
-            ScrollableTabRow(
-                selectedTabIndex = selectedTab,
-                edgePadding = 12.dp
-            ) {
-                tabs.forEachIndexed { index, title ->
-                    Tab(
-                        selected = selectedTab == index,
-                        onClick = { selectedTab = index },
-                        text = {
-                            Text(
-                                text = title,
-                                fontFamily = MyanmarFontFamily,
-                                maxLines = 1
-                            )
-                        },
-                        modifier = Modifier.testTag("chapter_tab_$index")
-                    )
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .widthIn(max = 760.dp)
+                            .padding(horizontal = 16.dp, vertical = 10.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        sectionTabs.forEachIndexed { index, (jpLabel, mmLabel, isDone) ->
+                            val selected = selectedTab == index
+                            Surface(
+                                shape = RoundedCornerShape(14.dp),
+                                color = if (selected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.surface
+                                },
+                                border = if (selected) {
+                                    null
+                                } else {
+                                    BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                                },
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .heightIn(min = 52.dp)
+                                    .clip(RoundedCornerShape(14.dp))
+                                    .clickable { selectedTab = index }
+                                    .testTag("chapter_tab_$index")
+                            ) {
+                                Column(
+                                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 8.dp),
+                                    horizontalAlignment = Alignment.CenterHorizontally,
+                                    verticalArrangement = Arrangement.Center
+                                ) {
+                                    Row(
+                                        verticalAlignment = Alignment.CenterVertically,
+                                        horizontalArrangement = Arrangement.spacedBy(3.dp)
+                                    ) {
+                                        Text(
+                                            text = jpLabel,
+                                            fontFamily = JapaneseFontFamily,
+                                            style = MaterialTheme.typography.labelLarge,
+                                            fontWeight = FontWeight.Bold,
+                                            color = if (selected) {
+                                                MaterialTheme.colorScheme.onPrimary
+                                            } else {
+                                                MaterialTheme.colorScheme.onSurface
+                                            },
+                                            maxLines = 1
+                                        )
+                                        if (isDone) {
+                                            Icon(
+                                                imageVector = Icons.Filled.CheckCircle,
+                                                contentDescription = "Done",
+                                                modifier = Modifier.size(12.dp),
+                                                tint = if (selected) {
+                                                    MaterialTheme.colorScheme.onPrimary
+                                                } else {
+                                                    MaterialTheme.colorScheme.tertiary
+                                                }
+                                            )
+                                        }
+                                    }
+                                    Text(
+                                        text = mmLabel,
+                                        fontFamily = MyanmarFontFamily,
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = if (selected) {
+                                            MaterialTheme.colorScheme.onPrimary.copy(alpha = 0.9f)
+                                        } else {
+                                            MaterialTheme.colorScheme.onSurfaceVariant
+                                        },
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                            }
+                        }
+                    }
                 }
             }
 

@@ -1,5 +1,6 @@
 package com.example
 
+import android.app.Activity
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -30,11 +31,14 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.unit.dp
+import androidx.core.view.WindowCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -44,12 +48,18 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.example.data.local.AppThemeMode
+import com.example.model.BookPart
 import com.example.ui.StudyViewModel
+import com.example.ui.screens.BookChaptersScreen
 import com.example.ui.screens.BookmarksScreen
 import com.example.ui.screens.ChapterDetailScreen
 import com.example.ui.screens.ExtrasScreen
+import com.example.ui.screens.GrammarStudyScreen
 import com.example.ui.screens.HomeScreen
+import com.example.ui.screens.KanjiStudyScreen
 import com.example.ui.screens.SearchScreen
+import com.example.ui.screens.VocabularyStudyScreen
 import com.example.ui.theme.MinnaStudyTheme
 import com.example.ui.theme.MyanmarFontFamily
 
@@ -74,9 +84,26 @@ class MainActivity : ComponentActivity() {
         setContent {
             val viewModel: StudyViewModel = viewModel()
             val prefs by viewModel.preferences.collectAsStateWithLifecycle()
-            val darkTheme = prefs.darkModeOverride ?: isSystemInDarkTheme()
+            val systemDark = isSystemInDarkTheme()
+            val isLightBarIcons = when (prefs.themeMode) {
+                AppThemeMode.DARK -> false
+                AppThemeMode.LIGHT, AppThemeMode.SEPIA -> true
+                AppThemeMode.SYSTEM -> !systemDark
+            }
+            val view = LocalView.current
+            if (!view.isInEditMode) {
+                SideEffect {
+                    val window = (view.context as? Activity)?.window ?: return@SideEffect
+                    val controller = WindowCompat.getInsetsController(window, view)
+                    controller.isAppearanceLightStatusBars = isLightBarIcons
+                    controller.isAppearanceLightNavigationBars = isLightBarIcons
+                }
+            }
 
-            MinnaStudyTheme(darkTheme = darkTheme) {
+            MinnaStudyTheme(
+                themeMode = prefs.themeMode,
+                systemDarkTheme = systemDark
+            ) {
                 MinnaStudyAppShell(viewModel = viewModel)
             }
         }
@@ -191,11 +218,37 @@ fun MinnaStudyAppShell(viewModel: StudyViewModel) {
                             }
                             HomeScreen(
                                 homeState = homeState,
+                                allChapters = allChapters,
                                 preferences = prefs,
-                                bookmarks = bookmarks,
-                                onSelectBookFilter = viewModel::setBookFilter,
                                 onToggleGlobalFurigana = { viewModel.setGlobalFurigana(!prefs.showFurigana) },
                                 onToggleGlobalMyanmar = { viewModel.setGlobalMyanmar(!prefs.showMyanmar) },
+                                onSelectThemeMode = viewModel::setThemeMode,
+                                onOpenBook = { book -> navController.navigate("book/${book.name}") },
+                                onOpenVocabularyStudy = { navController.navigate("vocab_study") },
+                                onOpenGrammarStudy = { navController.navigate("grammar_study") },
+                                onOpenKanjiStudy = { navController.navigate("kanji_study") }
+                            )
+                        }
+
+                        composable(
+                            route = "book/{bookPart}",
+                            arguments = listOf(navArgument("bookPart") { type = NavType.StringType })
+                        ) { entry ->
+                            val bookArg = entry.arguments?.getString("bookPart")
+                            val bookPart = runCatching {
+                                if (bookArg != null) BookPart.valueOf(bookArg) else BookPart.MINNA_I
+                            }.getOrDefault(BookPart.MINNA_I)
+
+                            LaunchedEffect(bookPart) {
+                                viewModel.updateScreenContext("BookChapters_${bookPart.name}", null)
+                            }
+
+                            BookChaptersScreen(
+                                bookPart = bookPart,
+                                chapters = allChapters,
+                                progressMap = homeState.progressMap,
+                                bookmarks = bookmarks,
+                                onBack = { navController.popBackStack() },
                                 onOpenChapter = { chNum -> navController.navigate("chapter/$chNum") },
                                 onToggleChapterBookmark = { ch ->
                                     viewModel.toggleBookmark(
@@ -207,6 +260,63 @@ fun MinnaStudyAppShell(viewModel: StudyViewModel) {
                                         meaningMm = ch.titleMm
                                     )
                                 }
+                            )
+                        }
+
+                        composable("vocab_study") {
+                            LaunchedEffect(Unit) {
+                                viewModel.updateScreenContext("VocabularyStudy", null)
+                            }
+                            VocabularyStudyScreen(
+                                chapters = allChapters,
+                                preferences = prefs,
+                                bookmarks = bookmarks,
+                                onBack = { navController.popBackStack() },
+                                onToggleGlobalFurigana = { viewModel.setGlobalFurigana(!prefs.showFurigana) },
+                                onToggleGlobalMyanmar = { viewModel.setGlobalMyanmar(!prefs.showMyanmar) },
+                                onSpeakVocab = { chNum, vocab ->
+                                    viewModel.playAudio("vs_${chNum}_${vocab.id}", null, vocab.kana)
+                                },
+                                onToggleBookmark = { chNum, vocab ->
+                                    viewModel.toggleBookmark(
+                                        id = "vocab_${chNum}_${vocab.id}",
+                                        itemType = "VOCAB",
+                                        chapterNumber = chNum,
+                                        titleJp = if (vocab.kanji.isNotBlank()) vocab.kanji else vocab.kana,
+                                        subText = vocab.kana,
+                                        meaningMm = vocab.meaningMm
+                                    )
+                                },
+                                onOpenFullChapter = { chNum -> navController.navigate("chapter/$chNum") }
+                            )
+                        }
+
+                        composable("grammar_study") {
+                            LaunchedEffect(Unit) {
+                                viewModel.updateScreenContext("GrammarStudy", null)
+                            }
+                            GrammarStudyScreen(
+                                chapters = allChapters,
+                                preferences = prefs,
+                                bookmarks = bookmarks,
+                                onBack = { navController.popBackStack() },
+                                onToggleGlobalFurigana = { viewModel.setGlobalFurigana(!prefs.showFurigana) },
+                                onToggleGlobalMyanmar = { viewModel.setGlobalMyanmar(!prefs.showMyanmar) },
+                                onSpeakSentence = { id, jp -> viewModel.playAudio(id, null, jp) },
+                                onToggleBookmark = { chNum, id, titleJp, sub, mm ->
+                                    viewModel.toggleBookmark(id, "GRAMMAR", chNum, titleJp, sub, mm)
+                                }
+                            )
+                        }
+
+                        composable("kanji_study") {
+                            LaunchedEffect(Unit) {
+                                viewModel.updateScreenContext("KanjiStudy", null)
+                            }
+                            KanjiStudyScreen(
+                                onBack = { navController.popBackStack() },
+                                onSpeakJapanese = { id, jp -> viewModel.playAudio(id, null, jp) },
+                                onOpenChapter = { chNum -> navController.navigate("chapter/$chNum") }
                             )
                         }
 
@@ -249,7 +359,7 @@ fun MinnaStudyAppShell(viewModel: StudyViewModel) {
                                 onClearPatchStatus = viewModel::clearPatchStatus,
                                 onSubmitBugReport = viewModel::submitBugReport,
                                 onDeleteBugReport = viewModel::deleteBugReport,
-                                onSetDarkMode = viewModel::setDarkModeOverride,
+                                onSetThemeMode = viewModel::setThemeMode,
                                 onSetGlobalFurigana = viewModel::setGlobalFurigana,
                                 onSetGlobalMyanmar = viewModel::setGlobalMyanmar,
                                 onOpenChapter = { chNum -> navController.navigate("chapter/$chNum") }

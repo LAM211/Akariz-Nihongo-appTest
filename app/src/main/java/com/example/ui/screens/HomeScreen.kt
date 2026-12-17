@@ -4,12 +4,18 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -18,14 +24,14 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Bookmark
-import androidx.compose.material.icons.filled.CheckCircle
-import androidx.compose.material.icons.outlined.BookmarkBorder
+import androidx.compose.material.icons.automirrored.outlined.MenuBook
+import androidx.compose.material.icons.outlined.AutoStories
+import androidx.compose.material.icons.outlined.DarkMode
+import androidx.compose.material.icons.outlined.LightMode
 import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Style
 import androidx.compose.material.icons.outlined.Translate
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
@@ -33,17 +39,18 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -51,12 +58,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.R
-import com.example.data.local.BookmarkEntity
-import com.example.data.local.ChapterProgressEntity
+import com.example.data.curriculum.KanjiFlashcardsRepository
+import com.example.data.local.AppThemeMode
 import com.example.data.local.StudyPreferences
 import com.example.model.BookPart
 import com.example.model.ChapterData
-import com.example.model.JlptLevel
 import com.example.ui.HomeUiState
 import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.MyanmarFontFamily
@@ -64,16 +70,25 @@ import com.example.ui.theme.MyanmarFontFamily
 @Composable
 fun HomeScreen(
     homeState: HomeUiState,
+    allChapters: List<ChapterData>,
     preferences: StudyPreferences,
-    bookmarks: List<BookmarkEntity>,
-    onSelectBookFilter: (BookPart?) -> Unit,
     onToggleGlobalFurigana: () -> Unit,
     onToggleGlobalMyanmar: () -> Unit,
-    onOpenChapter: (Int) -> Unit,
-    onToggleChapterBookmark: (ChapterData) -> Unit,
+    onSelectThemeMode: (AppThemeMode) -> Unit,
+    onOpenBook: (BookPart) -> Unit,
+    onOpenVocabularyStudy: () -> Unit,
+    onOpenGrammarStudy: () -> Unit,
+    onOpenKanjiStudy: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val bookmarkedIds = bookmarks.map { it.id }.toSet()
+    val book1Chapters = remember(allChapters) { allChapters.filter { it.book == BookPart.MINNA_I } }
+    val book2Chapters = remember(allChapters) { allChapters.filter { it.book == BookPart.MINNA_II } }
+    val book1Done = remember(book1Chapters, homeState.progressMap) {
+        book1Chapters.count { homeState.progressMap[it.chapterNumber]?.isFullyCompleted == true }
+    }
+    val book2Done = remember(book2Chapters, homeState.progressMap) {
+        book2Chapters.count { homeState.progressMap[it.chapterNumber]?.isFullyCompleted == true }
+    }
 
     Box(modifier = modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         LazyColumn(
@@ -81,7 +96,7 @@ fun HomeScreen(
                 .fillMaxSize()
                 .widthIn(max = 760.dp),
             contentPadding = PaddingValues(16.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp)
+            verticalArrangement = Arrangement.spacedBy(16.dp)
         ) {
             item {
                 HeroStudyBanner(
@@ -89,99 +104,90 @@ fun HomeScreen(
                     totalCount = homeState.totalCount,
                     preferences = preferences,
                     onToggleFurigana = onToggleGlobalFurigana,
-                    onToggleMyanmar = onToggleGlobalMyanmar
+                    onToggleMyanmar = onToggleGlobalMyanmar,
+                    onSelectThemeMode = onSelectThemeMode
                 )
             }
 
             item {
+                Text(
+                    text = "သင်ရိုးစာအုပ်များ (Textbooks)",
+                    fontFamily = MyanmarFontFamily,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.height(10.dp))
                 Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
                     BookSpotlightCard(
                         title = "Minna I (N5)",
                         subtitle = "အခန်း ၁ – ၂၅",
+                        progressText = "$book1Done / ${book1Chapters.size} ခန်း",
                         drawableRes = R.drawable.img_book_n5,
-                        selected = homeState.selectedBookFilter == BookPart.MINNA_I,
-                        onClick = {
-                            onSelectBookFilter(
-                                if (homeState.selectedBookFilter == BookPart.MINNA_I) null else BookPart.MINNA_I
-                            )
-                        },
+                        onClick = { onOpenBook(BookPart.MINNA_I) },
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("book_filter_minna1")
+                            .fillMaxHeight()
+                            .testTag("book_card_minna1")
                     )
                     BookSpotlightCard(
                         title = "Minna II (N4)",
                         subtitle = "အခန်း ၂၆ – ၅၀",
+                        progressText = "$book2Done / ${book2Chapters.size} ခန်း",
                         drawableRes = R.drawable.img_book_n4,
-                        selected = homeState.selectedBookFilter == BookPart.MINNA_II,
-                        onClick = {
-                            onSelectBookFilter(
-                                if (homeState.selectedBookFilter == BookPart.MINNA_II) null else BookPart.MINNA_II
-                            )
-                        },
+                        onClick = { onOpenBook(BookPart.MINNA_II) },
                         modifier = Modifier
                             .weight(1f)
-                            .testTag("book_filter_minna2")
+                            .fillMaxHeight()
+                            .testTag("book_card_minna2")
                     )
                 }
             }
 
             item {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    FilterChip(
-                        selected = homeState.selectedBookFilter == null,
-                        onClick = { onSelectBookFilter(null) },
-                        label = { Text("အားလုံး (${homeState.totalCount})") },
-                        modifier = Modifier.testTag("chip_filter_all")
-                    )
-                    FilterChip(
-                        selected = homeState.selectedBookFilter == BookPart.MINNA_I,
-                        onClick = { onSelectBookFilter(BookPart.MINNA_I) },
-                        label = { Text("Book I (N5)") },
-                        modifier = Modifier.testTag("chip_filter_n5")
-                    )
-                    FilterChip(
-                        selected = homeState.selectedBookFilter == BookPart.MINNA_II,
-                        onClick = { onSelectBookFilter(BookPart.MINNA_II) },
-                        label = { Text("Book II (N4)") },
-                        modifier = Modifier.testTag("chip_filter_n4")
-                    )
-                }
-            }
-
-            items(homeState.chapters, key = { it.chapterNumber }) { chapter ->
-                val progress = homeState.progressMap[chapter.chapterNumber]
-                val bookmarkId = "ch_${chapter.chapterNumber}"
-                ChapterListCard(
-                    chapter = chapter,
-                    progress = progress,
-                    isBookmarked = bookmarkId in bookmarkedIds,
-                    onClick = { onOpenChapter(chapter.chapterNumber) },
-                    onBookmarkClick = { onToggleChapterBookmark(chapter) }
+                Text(
+                    text = "လေ့လာမှုကဏ္ဍများ (Study Modules)",
+                    fontFamily = MyanmarFontFamily,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+                Spacer(modifier = Modifier.height(10.dp))
+                StudyModulesGrid(
+                    totalChapters = allChapters.size,
+                    kanjiCount = KanjiFlashcardsRepository.cards.size,
+                    onOpenVocabularyStudy = onOpenVocabularyStudy,
+                    onOpenGrammarStudy = onOpenGrammarStudy,
+                    onOpenKanjiStudy = onOpenKanjiStudy
                 )
             }
 
-            item { Spacer(modifier = Modifier.height(12.dp)) }
+            item { Spacer(modifier = Modifier.height(8.dp)) }
         }
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun HeroStudyBanner(
     completedCount: Int,
     totalCount: Int,
     preferences: StudyPreferences,
     onToggleFurigana: () -> Unit,
-    onToggleMyanmar: () -> Unit
+    onToggleMyanmar: () -> Unit,
+    onSelectThemeMode: (AppThemeMode) -> Unit
 ) {
     val progressFraction = if (totalCount > 0) completedCount.toFloat() / totalCount else 0f
+    val systemDark = isSystemInDarkTheme()
+    val effectiveTheme = when (preferences.themeMode) {
+        AppThemeMode.SYSTEM -> if (systemDark) AppThemeMode.DARK else AppThemeMode.LIGHT
+        else -> preferences.themeMode
+    }
 
     Card(
         shape = MaterialTheme.shapes.large,
@@ -275,9 +281,10 @@ private fun HeroStudyBanner(
                     trackColor = MaterialTheme.colorScheme.surfaceVariant
                 )
                 Spacer(modifier = Modifier.height(12.dp))
-                Row(
+                FlowRow(
                     modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(4.dp)
                 ) {
                     FilterChip(
                         selected = preferences.showFurigana,
@@ -316,49 +323,106 @@ private fun HeroStudyBanner(
                         modifier = Modifier.testTag("home_toggle_myanmar")
                     )
                 }
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    ThemeQuickChip(
+                        selected = effectiveTheme == AppThemeMode.LIGHT,
+                        icon = Icons.Outlined.LightMode,
+                        label = "Light",
+                        onClick = { onSelectThemeMode(AppThemeMode.LIGHT) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("home_theme_light")
+                    )
+                    ThemeQuickChip(
+                        selected = effectiveTheme == AppThemeMode.DARK,
+                        icon = Icons.Outlined.DarkMode,
+                        label = "Dark",
+                        onClick = { onSelectThemeMode(AppThemeMode.DARK) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("home_theme_dark")
+                    )
+                    ThemeQuickChip(
+                        selected = effectiveTheme == AppThemeMode.SEPIA,
+                        icon = Icons.Outlined.AutoStories,
+                        label = "Sepia",
+                        onClick = { onSelectThemeMode(AppThemeMode.SEPIA) },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("home_theme_sepia")
+                    )
+                }
             }
         }
     }
 }
 
 @Composable
+private fun ThemeQuickChip(
+    selected: Boolean,
+    icon: ImageVector,
+    label: String,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    FilterChip(
+        selected = selected,
+        onClick = onClick,
+        leadingIcon = {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                modifier = Modifier.size(17.dp)
+            )
+        },
+        label = {
+            Text(
+                text = label,
+                maxLines = 1,
+                style = MaterialTheme.typography.labelLarge
+            )
+        },
+        modifier = modifier
+    )
+}
+
+@Composable
 private fun BookSpotlightCard(
     title: String,
     subtitle: String,
+    progressText: String,
     drawableRes: Int,
-    selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
     Card(
         modifier = modifier.clickable(onClick = onClick),
         shape = MaterialTheme.shapes.medium,
-        border = BorderStroke(
-            width = if (selected) 2.dp else 1.dp,
-            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outlineVariant
-        ),
-        colors = CardDefaults.cardColors(
-            containerColor = if (selected) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)
-            } else {
-                MaterialTheme.colorScheme.surface
-            }
-        )
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
     ) {
-        Column(modifier = Modifier.padding(10.dp)) {
+        Column(modifier = Modifier.padding(12.dp)) {
             Image(
                 painter = painterResource(id = drawableRes),
                 contentDescription = title,
                 contentScale = ContentScale.Crop,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .height(82.dp)
+                    .height(88.dp)
                     .clip(RoundedCornerShape(10.dp))
             )
-            Spacer(modifier = Modifier.height(8.dp))
+            Spacer(modifier = Modifier.height(10.dp))
             Text(
                 text = title,
                 style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
@@ -367,130 +431,190 @@ private fun BookSpotlightCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
+            Spacer(modifier = Modifier.height(6.dp))
+            Surface(
+                color = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.6f),
+                shape = RoundedCornerShape(6.dp)
+            ) {
+                Text(
+                    text = progressText,
+                    fontFamily = MyanmarFontFamily,
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onPrimaryContainer,
+                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
+                )
+            }
         }
     }
 }
 
 @Composable
-private fun ChapterListCard(
-    chapter: ChapterData,
-    progress: ChapterProgressEntity?,
-    isBookmarked: Boolean,
-    onClick: () -> Unit,
-    onBookmarkClick: () -> Unit
+private fun StudyModulesGrid(
+    totalChapters: Int,
+    kanjiCount: Int,
+    onOpenVocabularyStudy: () -> Unit,
+    onOpenGrammarStudy: () -> Unit,
+    onOpenKanjiStudy: () -> Unit
 ) {
-    val isDone = progress?.isFullyCompleted == true
-    val fraction = progress?.completionFraction ?: 0f
+    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+        val isWide = maxWidth >= 540.dp
+        if (isWide) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                StudyModuleGridCard(
+                    badgeJp = "語彙",
+                    title = "Vocabulary",
+                    subtitleMm = "အခန်း ၁–$totalChapters ဝေါဟာရ",
+                    icon = Icons.Outlined.Translate,
+                    accentColor = MaterialTheme.colorScheme.primary,
+                    onClick = onOpenVocabularyStudy,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .testTag("home_module_vocabulary")
+                )
+                StudyModuleGridCard(
+                    badgeJp = "文法",
+                    title = "Grammar",
+                    subtitleMm = "သဒ္ဒါပုံစံနှင့် ရှင်းလင်းချက်",
+                    icon = Icons.AutoMirrored.Outlined.MenuBook,
+                    accentColor = MaterialTheme.colorScheme.secondary,
+                    onClick = onOpenGrammarStudy,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .testTag("home_module_grammar")
+                )
+                StudyModuleGridCard(
+                    badgeJp = "漢字",
+                    title = "Kanji",
+                    subtitleMm = "$kanjiCount လုံး Flashcards",
+                    icon = Icons.Outlined.Style,
+                    accentColor = MaterialTheme.colorScheme.tertiary,
+                    onClick = onOpenKanjiStudy,
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxHeight()
+                        .testTag("home_module_kanji")
+                )
+            }
+        } else {
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    StudyModuleGridCard(
+                        badgeJp = "語彙",
+                        title = "Vocabulary",
+                        subtitleMm = "အခန်း ၁–$totalChapters ဝေါဟာရ",
+                        icon = Icons.Outlined.Translate,
+                        accentColor = MaterialTheme.colorScheme.primary,
+                        onClick = onOpenVocabularyStudy,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .testTag("home_module_vocabulary")
+                    )
+                    StudyModuleGridCard(
+                        badgeJp = "文法",
+                        title = "Grammar",
+                        subtitleMm = "သဒ္ဒါပုံစံနှင့် ရှင်းလင်းချက်",
+                        icon = Icons.AutoMirrored.Outlined.MenuBook,
+                        accentColor = MaterialTheme.colorScheme.secondary,
+                        onClick = onOpenGrammarStudy,
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .testTag("home_module_grammar")
+                    )
+                }
+                StudyModuleGridCard(
+                    badgeJp = "漢字",
+                    title = "Kanji",
+                    subtitleMm = "N5–N4 Kanji Flashcards ($kanjiCount လုံး) • တွဲဖက်စကားလုံးနှင့် မှတ်ဉာဏ်နည်း",
+                    icon = Icons.Outlined.Style,
+                    accentColor = MaterialTheme.colorScheme.tertiary,
+                    onClick = onOpenKanjiStudy,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("home_module_kanji")
+                )
+            }
+        }
+    }
+}
 
+@Composable
+private fun StudyModuleGridCard(
+    badgeJp: String,
+    title: String,
+    subtitleMm: String,
+    icon: ImageVector,
+    accentColor: Color,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .testTag("chapter_card_${chapter.chapterNumber}"),
+        modifier = modifier.clickable(onClick = onClick),
         shape = MaterialTheme.shapes.medium,
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
     ) {
-        Row(
-            modifier = Modifier.padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Surface(
-                shape = CircleShape,
-                color = if (isDone) MaterialTheme.colorScheme.tertiaryContainer else MaterialTheme.colorScheme.primaryContainer,
-                modifier = Modifier.size(46.dp)
+        Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                Box(contentAlignment = Alignment.Center) {
-                    if (isDone) {
-                        Icon(
-                            imageVector = Icons.Filled.CheckCircle,
-                            contentDescription = "Completed",
-                            tint = MaterialTheme.colorScheme.tertiary
-                        )
-                    } else {
-                        Text(
-                            text = "${chapter.chapterNumber}",
-                            style = MaterialTheme.typography.titleMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.width(12.dp))
-
-            Column(modifier = Modifier.weight(1f)) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                Surface(
+                    shape = RoundedCornerShape(10.dp),
+                    color = accentColor.copy(alpha = 0.14f),
+                    modifier = Modifier.size(40.dp)
                 ) {
-                    Surface(
-                        color = if (chapter.jlptLevel == JlptLevel.N5) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.secondaryContainer
-                        },
-                        shape = RoundedCornerShape(6.dp)
-                    ) {
-                        Text(
-                            text = chapter.jlptLevel.label,
-                            style = MaterialTheme.typography.labelSmall,
-                            color = if (chapter.jlptLevel == JlptLevel.N5) {
-                                MaterialTheme.colorScheme.onPrimaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.onSecondaryContainer
-                            },
-                            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp)
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = title,
+                            tint = accentColor,
+                            modifier = Modifier.size(22.dp)
                         )
                     }
+                }
+                Surface(
+                    color = accentColor.copy(alpha = 0.14f),
+                    shape = RoundedCornerShape(6.dp)
+                ) {
                     Text(
-                        text = "第${chapter.chapterNumber}課",
+                        text = badgeJp,
                         fontFamily = JapaneseFontFamily,
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                }
-
-                Spacer(modifier = Modifier.height(4.dp))
-
-                Text(
-                    text = chapter.titleJp,
-                    fontFamily = JapaneseFontFamily,
-                    style = MaterialTheme.typography.titleMedium,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Text(
-                    text = chapter.titleMm,
-                    fontFamily = MyanmarFontFamily,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-
-                if (fraction > 0f) {
-                    Spacer(modifier = Modifier.height(6.dp))
-                    LinearProgressIndicator(
-                        progress = { fraction },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(5.dp)
-                            .clip(RoundedCornerShape(4.dp)),
-                        color = MaterialTheme.colorScheme.tertiary,
-                        trackColor = MaterialTheme.colorScheme.surfaceVariant
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = accentColor,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp)
                     )
                 }
             }
-
-            IconButton(
-                onClick = onBookmarkClick,
-                modifier = Modifier.testTag("bookmark_chapter_${chapter.chapterNumber}")
-            ) {
-                Icon(
-                    imageVector = if (isBookmarked) Icons.Filled.Bookmark else Icons.Outlined.BookmarkBorder,
-                    contentDescription = "Bookmark chapter ${chapter.chapterNumber}",
-                    tint = if (isBookmarked) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+                text = title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface
+            )
+            Spacer(modifier = Modifier.height(2.dp))
+            Text(
+                text = subtitleMm,
+                fontFamily = MyanmarFontFamily,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
     }
 }

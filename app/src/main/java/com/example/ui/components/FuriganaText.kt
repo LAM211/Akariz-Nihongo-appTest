@@ -34,7 +34,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.LastBaseline
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.PlatformTextStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.TextUnit
@@ -44,6 +48,11 @@ import com.example.ui.theme.JapaneseFontFamily
 import com.example.ui.theme.MyanmarFontFamily
 import com.example.util.FuriganaParser
 
+/**
+ * Renders Japanese text with optional Furigana strictly above Kanji.
+ * Reserving a consistent top ruby band keeps every token (Kanji and plain kana)
+ * locked to the exact same text baseline so toggling Furigana never shifts Kanji downward.
+ */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun FuriganaText(
@@ -54,9 +63,21 @@ fun FuriganaText(
     furiganaSize: TextUnit = 10.sp,
     textColor: Color = MaterialTheme.colorScheme.onSurface,
     furiganaColor: Color = MaterialTheme.colorScheme.primary,
-    fontWeight: FontWeight = FontWeight.Normal
+    fontWeight: FontWeight = FontWeight.Normal,
+    reserveFuriganaSpace: Boolean = true
 ) {
     val tokens = remember(jpRuby) { FuriganaParser.parse(jpRuby) }
+    val density = LocalDensity.current
+    val rubySlotHeight = remember(furiganaSize, density) {
+        with(density) { (furiganaSize * 1.35f).toDp() }
+    }
+    val baseLineHeight = remember(fontSize) { fontSize * 1.3f }
+    val rubyLineHeight = remember(furiganaSize) { furiganaSize * 1.15f }
+
+    @Suppress("DEPRECATION")
+    val noFontPadStyle = remember {
+        TextStyle(platformStyle = PlatformTextStyle(includeFontPadding = false))
+    }
 
     FlowRow(
         modifier = modifier,
@@ -65,32 +86,45 @@ fun FuriganaText(
     ) {
         tokens.forEach { token ->
             if (token.base == "\n") {
-                Spacer(modifier = Modifier.fillMaxWidth().height(4.dp))
+                Spacer(modifier = Modifier.fillMaxWidth().height(6.dp))
             } else {
+                val hasRuby = !token.furigana.isNullOrBlank()
                 Column(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalArrangement = Arrangement.Bottom,
-                    modifier = Modifier.padding(horizontal = if (token.furigana != null) 1.dp else 0.dp)
+                    modifier = Modifier
+                        .alignBy(LastBaseline)
+                        .padding(horizontal = if (hasRuby) 1.dp else 0.dp)
                 ) {
-                    if (showFurigana && !token.furigana.isNullOrBlank()) {
-                        Text(
-                            text = token.furigana,
-                            fontFamily = JapaneseFontFamily,
-                            fontSize = furiganaSize,
-                            lineHeight = furiganaSize * 1.15f,
-                            color = furiganaColor,
-                            fontWeight = FontWeight.Medium,
-                            textAlign = TextAlign.Center,
-                            maxLines = 1
-                        )
+                    if (reserveFuriganaSpace || (showFurigana && hasRuby)) {
+                        Box(
+                            modifier = Modifier.height(rubySlotHeight),
+                            contentAlignment = Alignment.BottomCenter
+                        ) {
+                            if (showFurigana && hasRuby) {
+                                Text(
+                                    text = token.furigana!!,
+                                    fontFamily = JapaneseFontFamily,
+                                    fontSize = furiganaSize,
+                                    lineHeight = rubyLineHeight,
+                                    color = furiganaColor,
+                                    fontWeight = FontWeight.Medium,
+                                    textAlign = TextAlign.Center,
+                                    softWrap = false,
+                                    maxLines = 1,
+                                    style = noFontPadStyle
+                                )
+                            }
+                        }
                     }
                     Text(
                         text = token.base,
                         fontFamily = JapaneseFontFamily,
                         fontSize = fontSize,
-                        lineHeight = fontSize * 1.35f,
+                        lineHeight = baseLineHeight,
                         color = textColor,
-                        fontWeight = fontWeight
+                        fontWeight = fontWeight,
+                        style = noFontPadStyle
                     )
                 }
             }
@@ -148,7 +182,8 @@ fun StudySentenceBlock(
                 FuriganaText(
                     jpRuby = jpRuby,
                     showFurigana = effectiveFurigana,
-                    fontSize = 17.sp
+                    fontSize = 17.sp,
+                    reserveFuriganaSpace = true
                 )
             }
 
@@ -195,7 +230,7 @@ fun StudySentenceBlock(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp)
+                    .padding(top = 8.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.55f))
                     .padding(horizontal = 12.dp, vertical = 8.dp)
@@ -223,7 +258,7 @@ fun StudySentenceBlock(
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(top = 6.dp)
+                    .padding(top = 8.dp)
                     .clip(RoundedCornerShape(10.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.3f))
                     .clickable { localMyanmarOverride = true }

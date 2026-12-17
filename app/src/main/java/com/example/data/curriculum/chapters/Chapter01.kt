@@ -120,7 +120,7 @@ object Chapter01Provider : ChapterProvider {
                 titleMm = "အခန်း ၁ သရုပ်ဖော်ပုံ — တက္ကသိုလ်နှင့် မိတ်ဆက်ခန်း",
                 captionJp = "はじめまして、どうぞ よろしく お願いします。",
                 captionMm = "မိုက်ခ်မီလာနှင့် ဆာတိုးတို့ ဦးညွှတ်နှုတ်ဆက်နေပုံ (မူရင်း Minna I အခန်း ၁ မိတ်ဆက်မြင်ကွင်း)",
-                bundledDrawableName = "img_book_n5"
+                bundledDrawableName = "img_scene_greeting_1797491469176"
             ),
             MediaSlot(
                 id = "ch01_kaiwa",

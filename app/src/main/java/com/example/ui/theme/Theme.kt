@@ -9,6 +9,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
+import com.example.data.local.AppThemeMode
 
 private val DarkColorScheme = darkColorScheme(
     primary = NightPrimary,
@@ -56,6 +57,29 @@ private val LightColorScheme = lightColorScheme(
     outlineVariant = Color(0xFFE7DFD3)
 )
 
+private val SepiaColorScheme = lightColorScheme(
+    primary = SepiaPrimary,
+    onPrimary = SepiaOnPrimary,
+    primaryContainer = SepiaPrimaryContainer,
+    onPrimaryContainer = SepiaOnPrimaryContainer,
+    secondary = SepiaSecondary,
+    onSecondary = Color.White,
+    secondaryContainer = SepiaSecondaryContainer,
+    onSecondaryContainer = SepiaOnSecondaryContainer,
+    tertiary = SepiaTertiary,
+    onTertiary = Color.White,
+    tertiaryContainer = SepiaTertiaryContainer,
+    onTertiaryContainer = SepiaOnTertiaryContainer,
+    background = SepiaBackground,
+    onBackground = SepiaTextPrimary,
+    surface = SepiaSurface,
+    onSurface = SepiaTextPrimary,
+    surfaceVariant = SepiaSurfaceVariant,
+    onSurfaceVariant = SepiaTextSecondary,
+    outline = SepiaOutline,
+    outlineVariant = SepiaOutlineVariant
+)
+
 val MinnaShapes = Shapes(
     small = RoundedCornerShape(10.dp),
     medium = RoundedCornerShape(16.dp),
@@ -65,10 +89,16 @@ val MinnaShapes = Shapes(
 
 @Composable
 fun MinnaStudyTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    themeMode: AppThemeMode = AppThemeMode.SYSTEM,
+    systemDarkTheme: Boolean = isSystemInDarkTheme(),
     content: @Composable () -> Unit
 ) {
-    val colorScheme = if (darkTheme) DarkColorScheme else LightColorScheme
+    val colorScheme = when (themeMode) {
+        AppThemeMode.SYSTEM -> if (systemDarkTheme) DarkColorScheme else LightColorScheme
+        AppThemeMode.LIGHT -> LightColorScheme
+        AppThemeMode.DARK -> DarkColorScheme
+        AppThemeMode.SEPIA -> SepiaColorScheme
+    }
 
     MaterialTheme(
         colorScheme = colorScheme,

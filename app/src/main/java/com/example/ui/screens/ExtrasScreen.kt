@@ -7,6 +7,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -60,6 +62,7 @@ import androidx.compose.ui.unit.sp
 import com.example.BuildConfig
 import com.example.data.curriculum.ErrorReportManager
 import com.example.data.curriculum.KanjiExtrasRepository
+import com.example.data.local.AppThemeMode
 import com.example.data.local.BugReportEntity
 import com.example.data.local.ChapterPatchEntity
 import com.example.data.local.StudyPreferences
@@ -81,7 +84,7 @@ fun ExtrasScreen(
     onClearPatchStatus: () -> Unit,
     onSubmitBugReport: (String, String, Int?) -> Unit,
     onDeleteBugReport: (Long) -> Unit,
-    onSetDarkMode: (Boolean?) -> Unit,
+    onSetThemeMode: (AppThemeMode) -> Unit,
     onSetGlobalFurigana: (Boolean) -> Unit,
     onSetGlobalMyanmar: (Boolean) -> Unit,
     onOpenChapter: (Int) -> Unit,
@@ -123,7 +126,7 @@ fun ExtrasScreen(
                     onApplyPatchJson = onApplyPatchJson,
                     onRollbackPatch = onRollbackPatch,
                     onClearPatchStatus = onClearPatchStatus,
-                    onSetDarkMode = onSetDarkMode,
+                    onSetThemeMode = onSetThemeMode,
                     onSetGlobalFurigana = onSetGlobalFurigana,
                     onSetGlobalMyanmar = onSetGlobalMyanmar
                 )
@@ -354,6 +357,7 @@ private fun StudyTipsTab() {
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun PatchAndSettingsTab(
     chapters: List<ChapterData>,
@@ -363,7 +367,7 @@ private fun PatchAndSettingsTab(
     onApplyPatchJson: (String) -> Unit,
     onRollbackPatch: (Int) -> Unit,
     onClearPatchStatus: () -> Unit,
-    onSetDarkMode: (Boolean?) -> Unit,
+    onSetThemeMode: (AppThemeMode) -> Unit,
     onSetGlobalFurigana: (Boolean) -> Unit,
     onSetGlobalMyanmar: (Boolean) -> Unit
 ) {
@@ -423,22 +427,19 @@ private fun PatchAndSettingsTab(
                     }
                     Spacer(modifier = Modifier.height(6.dp))
                     Text("Theme ရွေးချယ်မှု", fontFamily = MyanmarFontFamily, style = MaterialTheme.typography.labelLarge)
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        FilterChip(
-                            selected = preferences.darkModeOverride == null,
-                            onClick = { onSetDarkMode(null) },
-                            label = { Text("System") }
-                        )
-                        FilterChip(
-                            selected = preferences.darkModeOverride == false,
-                            onClick = { onSetDarkMode(false) },
-                            label = { Text("Light") }
-                        )
-                        FilterChip(
-                            selected = preferences.darkModeOverride == true,
-                            onClick = { onSetDarkMode(true) },
-                            label = { Text("Dark") }
-                        )
+                    Spacer(modifier = Modifier.height(6.dp))
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(4.dp)
+                    ) {
+                        AppThemeMode.entries.forEach { mode ->
+                            FilterChip(
+                                selected = preferences.themeMode == mode,
+                                onClick = { onSetThemeMode(mode) },
+                                label = { Text(mode.labelShort) },
+                                modifier = Modifier.testTag("settings_theme_${mode.name.lowercase()}")
+                            )
+                        }
                     }
                 }
             }

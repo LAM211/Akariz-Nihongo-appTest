@@ -118,8 +118,8 @@ class StudyViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    fun setDarkModeOverride(dark: Boolean?) {
-        viewModelScope.launch { prefsRepo.setDarkModeOverride(dark) }
+    fun setThemeMode(mode: com.example.data.local.AppThemeMode) {
+        viewModelScope.launch { prefsRepo.setThemeMode(mode) }
     }
 
     fun toggleSectionCompletion(chapterNumber: Int, section: String) {

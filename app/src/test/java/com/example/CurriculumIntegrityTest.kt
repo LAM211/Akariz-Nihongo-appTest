@@ -3,8 +3,10 @@ package com.example
 import com.example.data.curriculum.ChapterRegistry
 import com.example.data.curriculum.ErrorReportManager
 import com.example.data.curriculum.KanjiExtrasRepository
+import com.example.data.curriculum.KanjiFlashcardsRepository
 import com.example.data.curriculum.PatchApplyResult
 import com.example.data.curriculum.PatchManager
+import com.example.data.local.AppThemeMode
 import com.example.data.local.BugReportDao
 import com.example.data.local.BugReportEntity
 import com.example.data.local.ChapterPatchDao
@@ -190,5 +192,27 @@ class CurriculumIntegrityTest {
         assertTrue(types.contains(KanjiGroupType.ANTONYM))
         assertTrue(types.contains(KanjiGroupType.LOOK_ALIKE))
         assertTrue(KanjiExtrasRepository.studyGuideTips.isNotEmpty())
+    }
+
+    @Test
+    fun kanjiFlashcardsAndThemeModesAreComplete() {
+        val cards = KanjiFlashcardsRepository.cards
+        assertTrue("Expected at least 300 N5-N4 Kanji flashcards, got ${cards.size}", cards.size >= 300)
+        assertEquals(cards.size, cards.map { it.id }.toSet().size)
+        assertEquals(cards.size, cards.map { it.kanji }.toSet().size)
+        assertTrue(cards.any { it.jlptLevel == JlptLevel.N5 })
+        assertTrue(cards.any { it.jlptLevel == JlptLevel.N4 })
+        cards.forEach { card ->
+            assertTrue(card.kanji.isNotBlank())
+            assertTrue(card.meaningMm.isNotBlank())
+            assertTrue(card.compounds.size >= 2)
+            assertTrue(card.antonyms.isNotEmpty())
+            assertTrue(card.memoryTipMm.isNotBlank())
+        }
+
+        val modes = AppThemeMode.entries.toSet()
+        assertTrue(modes.contains(AppThemeMode.LIGHT))
+        assertTrue(modes.contains(AppThemeMode.DARK))
+        assertTrue(modes.contains(AppThemeMode.SEPIA))
     }
 }
