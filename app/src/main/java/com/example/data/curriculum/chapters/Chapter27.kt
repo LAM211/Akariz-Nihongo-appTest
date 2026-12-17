@@ -98,7 +98,7 @@ object Chapter27Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch27_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၇ မြင်ရ/ကြားရနှင့် လက်သမားပညာ", "見える・聞こえる・日曜大工", "ပြတင်းပေါက်မှ တောင်မြင်ရပုံနှင့် စာအုပ်စင် Slot"),
+            MediaSlot("ch27_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၇ ယာမာဒကိုယ်တိုင်လုပ်ထားသော စာအုပ်စင်", "第27課 会話 • 自分で 作ったんですよ", "ယာမာဒက မိမိ၏ လက်သမားဝါသနာ (日曜大工) ဖြင့် ကိုယ်တိုင်ဆောက်လုပ်ထားသော စာအုပ်စင်ကို မီလာက အံ့ဩချီးကျူးနေပုံ"),
             MediaSlot("ch27_kaiwa", MediaType.AUDIO, "အခန်း ၂၇ 会話 အသံဖိုင်", "第27課 会話", "Chapter 27 Audio Slot", bundledRawName = "ch27_kaiwa")
         ),
         studyTipMm = "可能動詞 (食べられます၊ 読めます) အားလုံးဟာ Group II ကြိယာတွေ ဖြစ်သွားတာကြောင့် て-Form / ない-Form ပြောင်းရင် 食べられて / 読めない လို့ ပြောင်းရပါမယ်။"

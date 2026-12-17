@@ -84,7 +84,7 @@ object Chapter40Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch40_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၀ အတိုင်းအတာနှင့် စမ်းသပ်ဝတ်ဆင်ခြင်း", "長さ・重さ・高さ・着てみる", "အလေးချိန်/အမြင့် တိုင်းတာခြင်းနှင့် 〜てみます သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch40_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၀ ကလေး၏ ကျောင်းအားကစားပွဲနေ့ စိုးရိမ်စကားဝိုင်း", "第40課 会話 • 友達が できたか どうか、心配なんです", "ကလေး၏ ကျောင်းအားကစားပွဲ (運動会) နေ့တွင် သူငယ်ချင်းရမရ စိတ်ပူနေသော တိုမိုကိုအား မီလာက အားပေးစကားပြောနေပုံ"),
             MediaSlot("ch40_kaiwa", MediaType.AUDIO, "အခန်း ၄၀ 会話 အသံဖိုင်", "第40課 会話", "Chapter 40 Audio Slot", bundledRawName = "ch40_kaiwa")
         ),
         studyTipMm = "「だれが 行くか わかりますか」လို ဝါကျတွင်း မေးခွန်းငယ်ထဲမှာ Subject ကို **が** နဲ့ပဲ သုံးရပြီး 「は」မသုံးရပါဘူး!"

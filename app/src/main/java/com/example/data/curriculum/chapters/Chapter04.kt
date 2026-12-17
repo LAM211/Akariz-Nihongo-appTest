@@ -109,7 +109,7 @@ object Chapter04Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch04_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄ ကမ္ဘာ့နာရီနှင့် အချိန်ဇယား", "世界の 時間 / 104 番号案内", "တိုကျို၊ ပေကျင်း၊ လန်ဒန်၊ နယူးယောက် အချိန်ကွာခြားချက်ပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch04_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄ ပန်းချီပြတိုက် ဖွင့်ချိန် ဖုန်းဆက်မေးခြင်း", "第4課 会話 • そちらは 何時からですか", "ကာရီနာက အဆုကာပန်းချီပြတိုက်သို့ ဖုန်းဆက်၍ ဖွင့်ချိန် (၁၀:၀၀–၄:၀၀) နှင့် ပိတ်ရက် (တနင်္လာ) မေးနေပုံ"),
             MediaSlot("ch04_kaiwa", MediaType.AUDIO, "အခန်း ၄ 会話 အသံဖိုင်", "第4課 会話", "Chapter 4 Audio Slot", bundledRawName = "ch04_kaiwa")
         ),
         studyTipMm = "4時 (よじ)၊ 7時 (しちじ)၊ 9時 (くじ) တွေကို しじ/きゅうじ လို့ မှားမဖတ်မိအောင် အမြဲဂရုစိုက်ပါ။"

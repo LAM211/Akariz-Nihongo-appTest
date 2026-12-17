@@ -103,7 +103,7 @@ object Chapter08Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch08_illust_1", MediaType.ILLUSTRATION, "အခန်း ၈ နာမဝိသေသန ဆန့်ကျင်ဘက်ပုံများ", "形容詞の 反対語イラスト", "大きい/小さい၊ 高い/安い စသည့် နာမဝိသေသန သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch08_illust_1", MediaType.ILLUSTRATION, "အခန်း ၈ ညနေ ၆ နာရီ ဧည့်ခန်းနှုတ်ဆက်ချိန်", "第8課 会話 • そろそろ 失礼します", "ယာမာဒမိသားစုနှင့် မာရီယာ၊ ဆန်းတို့စ်တို့ ကော်ဖီသောက်စကားပြောပြီးနောက် ညနေ ၆ နာရီတွင် ပြန်ခွင့်တောင်းနေပုံ"),
             MediaSlot("ch08_kaiwa", MediaType.AUDIO, "အခန်း ၈ 会話 အသံဖိုင်", "第8課 会話", "Chapter 8 Audio Slot", bundledRawName = "ch08_kaiwa")
         ),
         studyTipMm = "な-adj ဖြစ်တဲ့ 「きれい」「きらい」「ゆうめい」「げんき」တွေကို い-adj လို့ မမှားမိအောင် သီးသန့်စာရင်းလုပ် မှတ်ထားပါ။"

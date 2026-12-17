@@ -109,7 +109,7 @@ object Chapter06Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch06_illust_1", MediaType.ILLUSTRATION, "အခန်း ၆ နေ့စဉ်လှုပ်ရှားမှုနှင့် お花見", "お花見の 約束", "ချယ်ရီပန်းကြည့်ပွဲ ချိန်းဆိုမှုနှင့် နေ့စဉ်ကြိယာပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch06_illust_1", MediaType.ILLUSTRATION, "အခန်း ၆ အိုဆာကာရဲတိုက် ချယ်ရီပန်းကြည့်ပွဲ ချိန်းဆိုခြင်း", "第6課 会話 • いっしょに 行きませんか", "ဆာတိုးက မီလာ့ကို မနက်ဖြန် ၁၀ နာရီ အိုဆာကာရဲတိုက်ပန်းခြံ၌ ချယ်ရီပန်းအတူကြည့်ရန် ဖိတ်ခေါ်နေပုံ"),
             MediaSlot("ch06_kaiwa", MediaType.AUDIO, "အခန်း ၆ 会話 အသံဖိုင်", "第6課 会話", "Chapter 6 Audio Slot", bundledRawName = "ch06_kaiwa")
         ),
         studyTipMm = "友達に 会います (သူငယ်ချင်းနဲ့ တွေ့တယ်) မှာ を မသုံးဘဲ に ကို သုံးရတာကို အမြဲသတိရပါ!"

@@ -104,7 +104,7 @@ object Chapter05Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch05_illust_1", MediaType.ILLUSTRATION, "အခန်း ၅ ဘူတာရုံနှင့် ရထားလမ်းကြောင်း", "電車・バス・飛行機 の イラスト", "မြန်နှုန်းမြင့်ရထားနှင့် ဘူတာရုံ မြင်ကွင်း Slot"),
+            MediaSlot("ch05_illust_1", MediaType.ILLUSTRATION, "အခန်း ၅ ဘူတာရုံနှင့် ကိုးရှိအင်းသွား ရထား", "第5課 会話 • 甲子園へ 行きますか", "ဆန်းတို့စ်က ဘူတာရုံတွင် ၃၅၀ ယန်း လက်မှတ်မေးပြီး နောက်လာမည့် 普通 ရထားစီးရန် လမ်းညွှန်ခံနေရပုံ"),
             MediaSlot("ch05_kaiwa", MediaType.AUDIO, "အခန်း ၅ 会話 အသံဖိုင်", "第5課 会話", "Chapter 5 Audio Slot", bundledRawName = "ch05_kaiwa")
         ),
         studyTipMm = "１日(ついたち) မှ ၁၀ ရက် (とおか) အထိ နေ့ရက်အထူးဖတ်ပုံတွေကို နေ့တိုင်း ခံစားပြီး နှုတ်တိုက်ရွတ်လေ့ကျင့်ထားပါ!"

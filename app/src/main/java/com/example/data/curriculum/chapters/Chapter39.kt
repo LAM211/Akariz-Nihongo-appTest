@@ -83,7 +83,7 @@ object Chapter39Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch39_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၉ သဘာဝဘေးနှင့် ခံစားချက်များ", "台風・地震・びっくり・安心", "မုန်တိုင်း၊ ယာဉ်တိုက်မှုနှင့် ခံစားချက်ပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch39_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၉ ရထားရပ်သွား၍ အတန်းနောက်ကျ တောင်းပန်ခန်း", "第39課 会話 • 遅れて すみません", "လမ်းခုလတ် ယာဉ်တိုက်မှုကြောင့် ရထားရပ်သွားသဖြင့် နောက်ကျရောက်လာသော ဝမ်က ဆရာ့ကို တောင်းပန်နေပုံ"),
             MediaSlot("ch39_kaiwa", MediaType.AUDIO, "အခန်း ၃၉ 会話 အသံဖိုင်", "第39課 会話", "Chapter 39 Audio Slot", bundledRawName = "ch39_kaiwa")
         ),
         studyTipMm = "「Vて」နောက်မှာ 'ကျေးဇူးပြု၍〜ပေးပါ' ထည့်မရပါဘူး — ဥပမာ 「暑くて 窓を開けてください」(မှား) ❌ -> 「暑いので 窓を開けてください」(မှန်) ✅!"

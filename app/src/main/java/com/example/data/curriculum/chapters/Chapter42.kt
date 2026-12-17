@@ -99,7 +99,7 @@ object Chapter42Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch42_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၂ ဂျပန်ပစ္စည်းများနှင့် အသုံးပြုပုံ", "ミキサー・風呂敷・缶切り・そろばん", "ပစ္စည်းကိရိယာများနှင့် 〜のに သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch42_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၂ ကိုယ်ပိုင်အိမ်ဆောက်ရန်အတွက် ငွေစုနေသော မီလာ", "第42課 会話 • 自分の 家を 建てる ために", "အနာဂတ်တွင် ကိုယ်ပိုင်အိမ်ဆောက်ရန်အတွက် ငွေစုနေကြောင်း မီလာက ကိုဘာယာရှီအား ငွေစုဘူးနှင့် စိတ်ကူးပုံဖြင့် ပြောပြနေပုံ"),
             MediaSlot("ch42_kaiwa", MediaType.AUDIO, "အခန်း ၄၂ 会話 အသံဖိုင်", "第42課 会話", "Chapter 42 Audio Slot", bundledRawName = "ch42_kaiwa")
         ),
         studyTipMm = "「〜ために」နောက်မှာ လုပ်ဆောင်ချက် (Action) လာပြီး、「〜のに」နောက်မှာ အကဲဖြတ်စကား/ကုန်ကျမှု (便利です・いいです・かかります) လာတတ်တာကို မှတ်ထားပါ။"

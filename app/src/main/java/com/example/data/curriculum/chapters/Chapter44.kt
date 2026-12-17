@@ -94,7 +94,7 @@ object Chapter44Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch44_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၄ ဆံပင်ညှပ်ဆိုင်နှင့် 〜くします", "美容院・短くしてください・飲みすぎ", "ဆံပင်ညှပ်ဆိုင်ပုံနှင့် 〜すぎます သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch44_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၄ ဆံပင်ညှပ်ဆိုင်တွင် ဆံပင်ပုံစံ မှာကြားခြင်း", "第44課 会話 • 3センチぐらい 短く して ください", "ဆံပင်ညှပ်ဆိုင်မှန်ရှေ့တွင် ဧည့်သည်က ဓာတ်ပုံပြ၍ အနောက်ဘက် ၃ စင်တီမီတာခန့် တိုအောင် ညှပ်ပေးရန် ဆံပင်ညှပ်ဆရာအား ပြောနေပုံ"),
             MediaSlot("ch44_kaiwa", MediaType.AUDIO, "အခန်း ၄၄ 会話 အသံဖိုင်", "第44課 会話", "Chapter 44 Audio Slot", bundledRawName = "ch44_kaiwa")
         ),
         studyTipMm = "ဆိုင်မှာ တစ်ခုခု မှာတဲ့အခါ 「〜を ください」အပြင် 「〜に します」လို့ သုံးတတ်ရင် ဂျပန်လူမျိုးအစစ်လို ပိုသဘာဝကျပါတယ်!"

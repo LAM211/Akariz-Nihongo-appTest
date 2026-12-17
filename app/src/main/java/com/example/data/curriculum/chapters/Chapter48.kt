@@ -95,7 +95,7 @@ object Chapter48Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch48_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၈ Causative (を vs に ခွဲခြားပုံ)", "〜を 行かせる vs 〜に 本を読ませる", "Causative Particle ခွဲခြားပုံနှင့် ခွင့်တောင်းမြင်ကွင်း Slot"),
+            MediaSlot("ch48_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၈ မိဘများ လေဆိပ်သွားကြိုရန် ဌာနမှူးထံ ခွင့်တောင်းခြင်း", "第48課 会話 • 休ませて いただけませんか", "နိုင်ငံမှ မိဘများ လာမည်ဖြစ်၍ သောကြာနေ့ ခွင့်ယူခွင့်ပြုပါရန် ဆန်းတို့စ်က ဌာနခွဲမှူးထံ ယဉ်ကျေးစွာ ခွင့်တောင်းနေပုံ"),
             MediaSlot("ch48_kaiwa", MediaType.AUDIO, "အခန်း ၄၈ 会話 အသံဖိုင်", "第48課 会話", "Chapter 48 Audio Slot", bundledRawName = "ch48_kaiwa")
         ),
         studyTipMm = "「させる」ကို Passive (37) နဲ့ ပေါင်းတဲ့ 使役受身 (〜させられる - မလုပ်ချင်ဘဲ လုပ်ခိုင်းခံရ) က N4 အကူးအပြောင်းမှာ တွဲသိထားသင့်တဲ့ အဆင့်မြင့်ပုံစံလေးပါ!"

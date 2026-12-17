@@ -94,7 +94,7 @@ object Chapter34Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch34_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၄ စက္ကူခေါက်ခြင်းနှင့် လက်ဖက်ရည်ပွဲ", "折り紙・茶道 イラスト", "စက္ကူခေါက်ပုံ (矢印のとおりに) နှင့် 茶道 မြင်ကွင်း Slot"),
+            MediaSlot("ch34_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၄ ဂျပန်ရိုးရာ မတ်ချာလက်ဖက်ရည်ဖျော်ပွဲ (茶道)", "第34課 会話 • する とおりに して ください", "ဆရာမပြုလုပ်ပြသည့်အတိုင်း လီက မုန့်အရင်စားပြီး လက်ဖက်ရည်ပန်းကန်လုံးကို ၂ ခါလှည့်၍ သောက်ပုံ လိုက်လံသင်ယူနေပုံ"),
             MediaSlot("ch34_kaiwa", MediaType.AUDIO, "အခန်း ၃၄ 会話 အသံဖိုင်", "第34課 会話", "Chapter 34 Audio Slot", bundledRawName = "ch34_kaiwa")
         ),
         studyTipMm = "「〜とおりに」နဲ့ 「〜あとで」နှစ်ခုစလုံးဟာ နာမ်နောက်မှာ 「の」ထည့်ရပြီး ကြိယာနောက်မှာ 「の」မထည့်ရပါဘူး!"

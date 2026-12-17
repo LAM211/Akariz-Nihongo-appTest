@@ -81,7 +81,7 @@ object Chapter15Provider : ChapterProvider {
         kaiwa = KaiwaSection(
             titleJp = "ご家族[かぞく]は？",
             titleMm = "မိသားစုကရော?",
-            contextMm = "ကီမူရာနဲ့ မီလာတို့ ရုပ်ရှင်မကြည့်ခင် မိသားစုအကြောင်း စကားပြောနေကြတဲ့ မြင်ကွင်းပါ။",
+            contextMm = "ကီမူရာနဲ့ မီလာတို့ ရုပ်ရှင်ကြည့်ပြီးနောက် ရုပ်ရှင်ရုံအပြင်ဘက်တွင် မိသားစုအကြောင်း စကားပြောနေကြတဲ့ မြင်ကွင်းပါ။",
             audioSlotId = "ch15_kaiwa",
             lines = listOf(
                 DialogueLine("木村", "ခိမုရ", "いい 映画[えいが]でしたね。", "ကောင်းတဲ့ ရုပ်ရှင်လေးနော်။"),
@@ -93,7 +93,7 @@ object Chapter15Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch15_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၅ တားမြစ်သင်္ကေတနှင့် မိသားစု", "撮影禁止・駐車禁止 サイン", "ဓာတ်ပုံမရိုက်ရ / ကားမရပ်ရ သတိပေးသင်္ကေတများ Slot"),
+            MediaSlot("ch15_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၅ ရုပ်ရှင်ရုံအပြင်ဘက် မိသားစုအကြောင်း စကားဝိုင်း", "第15課 会話 • ご家族は？", "ခိမုရနှင့် မီလာတို့ ရုပ်ရှင်ရုံတွင် ရုပ်ရှင်ကြည့်ပြီးနောက် လက်မှတ်ကိုင်လျက် မိသားစုအကြောင်း ပြောဆိုနေပုံ"),
             MediaSlot("ch15_kaiwa", MediaType.AUDIO, "အခန်း ၁၅ 会話 အသံဖိုင်", "第15課 会話", "Chapter 15 Audio Slot", bundledRawName = "ch15_kaiwa")
         ),
         studyTipMm = "「知っていますか」ကို ငြင်းရင် 「知っていません」မဟုတ်ဘဲ 「知りません」လို့ပဲ ဖြေရမယ်နော်!"

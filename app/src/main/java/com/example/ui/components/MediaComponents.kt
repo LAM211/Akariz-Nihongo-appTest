@@ -218,19 +218,19 @@ fun IllustrationSlotCard(
                         .aspectRatio(16f / 9f)
                         .clip(RoundedCornerShape(12.dp))
                 )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = slot.captionMm,
+                    style = MaterialTheme.typography.bodyMedium,
+                    fontFamily = MyanmarFontFamily,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
             } else {
                 ChapterVisualDiagram(
                     chapterNumber = chapterNumber,
                     slot = slot
                 )
             }
-            Spacer(modifier = Modifier.height(8.dp))
-            Text(
-                text = slot.captionMm,
-                style = MaterialTheme.typography.bodyMedium,
-                fontFamily = MyanmarFontFamily,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
         }
     }
 }

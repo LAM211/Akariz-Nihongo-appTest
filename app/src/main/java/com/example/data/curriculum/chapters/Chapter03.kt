@@ -119,7 +119,7 @@ object Chapter03Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch03_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃ ကုန်တိုက်အထပ်မြေပုံ", "デパートの フロアガイド", "စတိုးဆိုင် အထပ်အလိုက် ဌာနများပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch03_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃ ကုန်တိုက် ဝိုင်အရောင်းကောင်တာ", "第3課 会話 • これは どこの ワインですか", "မာရီယာက ကုန်တိုက်မြေအောက် ၁ ထပ်တွင် ဂျပန်ဝိုင် (၂,၅၀၀ ယန်း) ကို မေးမြန်းဝယ်ယူနေပုံ"),
             MediaSlot("ch03_kaiwa", MediaType.AUDIO, "အခန်း ၃ 会話 အသံဖိုင်", "第3課 会話", "Chapter 3 Audio Slot", bundledRawName = "ch03_kaiwa")
         ),
         studyTipMm = "အထပ်ရေတွက်တဲ့အခါ 3階 (さんがい)၊ 何階 (なんがい) လို့ 'がい' အသံထွက်ပြီး 1階 (いっかい)၊ 6階 (ろっかい)၊ 8階 (はっかい)၊ 10階 (じゅっかい) တွေကို ဂရုစိုက်မှတ်ပါ။"

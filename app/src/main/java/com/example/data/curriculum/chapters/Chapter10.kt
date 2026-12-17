@@ -103,7 +103,7 @@ object Chapter10Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch10_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၀ တည်နေရာပြ ခန်းဂျီးပုံများ", "上・下・前・後ろ・右・左・中・外", "ပစ္စည်းနှင့် နေရာတည်ရှိပုံ ၉ မျိုးပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch10_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၀ စူပါမားကတ် စင်ပေါ်မှ ငရုတ်ဆီ", "第10課 会話 • チリソースは どこに ありますか", "မီလာက ယူညူးယစတိုး စင်ညာဘက်အပေါ်ဆုံးအထပ်ရှိ ငရုတ်ဆီ (チリソース) ကို ဝန်ထမ်းမေး၍ ရှာတွေ့ပုံ"),
             MediaSlot("ch10_kaiwa", MediaType.AUDIO, "အခန်း ၁၀ 会話 အသံဖိုင်", "第10課 会話", "Chapter 10 Audio Slot", bundledRawName = "ch10_kaiwa")
         ),
         studyTipMm = "စာကြောင်းတစ်ကြောင်းမှာ နေရာပြ 「に」 (ရှိခြင်း: います/あります) နဲ့ 「で」 (လုပ်ဆောင်ခြင်း: 買います/食べます) ကို ဘယ်တော့မှ မမှားပါစေနဲ့!"

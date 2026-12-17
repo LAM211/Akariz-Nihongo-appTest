@@ -86,7 +86,7 @@ object Chapter41Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch41_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၁ いただきます・くださいます・やります ရာထူးအဆင့်ပြပုံ", "上下関係と やりもらい", "ပေးသူ/ယူသူ အဆင့်အတန်းပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch41_illust_1", MediaType.ILLUSTRATION, "အခန်း ၄၁ ကျိုတိုသွားခါနီး ပါဆယ်ပစ္စည်း ယဉ်ကျေးစွာ အပ်နှံခြင်း", "第41課 会話 • 荷物、預かりましょうか", "ကာရီနာက ကျိုတိုခရီးမထွက်မီ သူငယ်ချင်းထံ လွှဲပေးရန် ပါဆယ်ထုပ်ကို အဆောင်မှူးထံ ယဉ်ကျေးစွာ အပ်နှံနေပုံ"),
             MediaSlot("ch41_kaiwa", MediaType.AUDIO, "အခန်း ၄၁ 会話 အသံဖိုင်", "第41課 会話", "Chapter 41 Audio Slot", bundledRawName = "ch41_kaiwa")
         ),
         studyTipMm = "「くださいます」ရဲ့ ます-stem က 「ください」ဖြစ်လို့ အမိန့်/တောင်းဆိုတဲ့ 「〜てください」ဟာ 「くださいます」ကနေ ဆင်းသက်လာတာပါ!"

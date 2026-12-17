@@ -102,7 +102,7 @@ object Chapter16Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch16_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၆ ATM စက်အသုံးပြုပုံ", "キャッシュコーナー (ATM) の 使い方", "ATM စက်မှာ ကတ်ထည့်ခြင်း၊ PIN နှိပ်ခြင်း အဆင့်များ Slot"),
+            MediaSlot("ch16_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၆ ဘဏ် ATM စက်ရှေ့ ငွေထုတ်နည်း မေးမြန်းခန်း", "第16課 会話 • 使い方を 教えてください", "မာရီယာက ဘဏ် ATM စက်ဘေးတွင် ရပ်၍ ငွေထုတ်နည်း (ကတ်ထည့်ခြင်း၊ PIN နှိပ်ခြင်း) ကို ဘဏ်ဝန်ထမ်းထံ မေးမြန်းနေပုံ"),
             MediaSlot("ch16_kaiwa", MediaType.AUDIO, "အခန်း ၁၆ 会話 အသံဖိုင်", "第16課 会話", "Chapter 16 Audio Slot", bundledRawName = "ch16_kaiwa")
         ),
         studyTipMm = "「電車に乗ります」(に) နဲ့ 「電車を降ります」(を) မှာ Particle မတူတာကို သတိထားမှတ်ပါ!"

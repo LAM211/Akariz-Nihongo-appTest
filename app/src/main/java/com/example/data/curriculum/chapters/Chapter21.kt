@@ -99,7 +99,7 @@ object Chapter21Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch21_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၁ ထင်မြင်ချက်နှင့် ဘောလုံးပွဲ", "〜と 思います・〜と 言いました", "သူငယ်ချင်းများ ထင်မြင်ချက်ဖလှယ်နေပုံ Slot"),
+            MediaSlot("ch21_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၁ ကမ္ဘာ့ဖလား ဘောလုံးပွဲကြည့်ရင်း ထင်မြင်ချက်ဖလှယ်ခြင်း", "第21課 会話 • 私[わたし]も そう 思[おも]います", "ဆန်းတို့စ်နှင့် မီလာတို့ တီဗီမှ ကမ္ဘာ့ဖလားဘောလုံးပွဲကြည့်ရင်း ဘရာဇီးနိုင်မည်ဟု ထင်မြင်ချက်ဖလှယ်နေပုံ"),
             MediaSlot("ch21_kaiwa", MediaType.AUDIO, "အခန်း ၂၁ 会話 အသံဖိုင်", "第21課 会話", "Chapter 21 Audio Slot", bundledRawName = "ch21_kaiwa")
         ),
         studyTipMm = "「〜と思います」ရဲ့ အရှေ့မှာ 名詞/な形容詞 ဆိုရင် 「だ」မဖြစ်မနေ ပါရမယ်နော် (例: 雨だと思います)!"

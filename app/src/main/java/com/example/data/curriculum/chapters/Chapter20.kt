@@ -90,7 +90,7 @@ object Chapter20Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch20_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၀ 丁寧形 vs 普通形 ဇယား", "丁寧形 と 普通形 の 比較", "ယဉ်ကျေးပုံစံနှင့် ရင်းနှီးပုံစံ ပြောင်းလဲမှုဇယား Slot"),
+            MediaSlot("ch20_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၀ တက္ကသိုလ်သူငယ်ချင်းများ ဖူဂျီတောင်တက်ရန် တိုင်ပင်ခြင်း", "第20課 会話 • 夏休みは どう するの？", "တက္ကသိုလ်ကျောင်းသားသူငယ်ချင်း တာဝါဖွန်နှင့် ကိုဘာယာရှီတို့ နွေရာသီပိတ်ရက် သြဂုတ်လတွင် ဖူဂျီတောင်တက်ရန် တိုင်ပင်နေကြပုံ"),
             MediaSlot("ch20_kaiwa", MediaType.AUDIO, "အခန်း ၂０ 会話 အသံဖိုင်", "第20課 会話", "Chapter 20 Audio Slot", bundledRawName = "ch20_kaiwa")
         ),
         studyTipMm = "Plain Form ကို ရင်းနှီးသူချင်းသာ သုံးရမှာဖြစ်ပြီး ဆရာ၊ အထက်လူကြီး၊ သူစိမ်းတွေကိုတော့ ます/です ပုံစံနဲ့ပဲ အမြဲပြောပါ။"

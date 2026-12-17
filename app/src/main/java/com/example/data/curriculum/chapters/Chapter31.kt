@@ -85,7 +85,7 @@ object Chapter31Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch31_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၁ 意向形 နှင့် ရက်ဆက်ပိတ်ရက်အစီအစဉ်", "意向形・つもり・予定", "အားလပ်ရက် ခရီးသွားအစီအစဉ်နှင့် 意向形 ဇယား Slot"),
+            MediaSlot("ch31_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၁ ပိတ်ရက်ရှည် အင်တာနက်စသုံးရန် အစီအစဉ်", "第31課 会話 • インターネットを 始めようと 思っています", "မီလာက မိသားစုထံ ဓာတ်ပုံပို့ရန်နှင့် သတင်းကြည့်ရန် အိမ်၌ အင်တာနက်စသုံးမည်ဟု ယာမာဒအား ပြောပြနေပုံ"),
             MediaSlot("ch31_kaiwa", MediaType.AUDIO, "အခန်း ၃၁ 会話 အသံဖိုင်", "第31課 会話", "Chapter 31 Audio Slot", bundledRawName = "ch31_kaiwa")
         ),
         studyTipMm = "「〜ようと思います」က ပြောနေတဲ့အခိုက်အတန့်မှာ စိတ်ကူးပေါ်တာဖြစ်ပြီး 「〜ようと思っています」က အရင်ကတည်းက စဉ်းစားထားတာ ဖြစ်ပါတယ်။"

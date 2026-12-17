@@ -104,7 +104,7 @@ object Chapter12Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch12_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၂ ဂီအွန်းပွဲတော်နှင့် နှိုင်းယှဉ်ပုံ", "祇園祭・より・一番 イラスト", "ကျိုတို ဂီအွန်းပွဲတော်နှင့် နှိုင်းယှဉ်ပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch12_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၂ ကျိုတို ဂီအွန်းပွဲတော်မှ ပြန်အရောက်", "第12課 会話 • 祇園祭は どうでしたか", "ကင်မရာဖြင့် ပုံ ၁၀၀ ရိုက်ပြီး ဂီအွန်းပွဲတော်မှ ပြန်လာသော မီလာကို အဆောင်မှူးက ကြိုဆိုမေးမြန်းနေပုံ"),
             MediaSlot("ch12_kaiwa", MediaType.AUDIO, "အခန်း ၁၂ 会話 အသံဖိုင်", "第12課 会話", "Chapter 12 Audio Slot", bundledRawName = "ch12_kaiwa")
         ),
         studyTipMm = "「いいです」ရဲ့ အတိတ်ကာလက 「いいかった」မဟုတ်ဘဲ 「よかったです」ဖြစ်တာကို မမေ့ပါနဲ့!"

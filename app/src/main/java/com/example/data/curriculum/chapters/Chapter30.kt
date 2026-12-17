@@ -94,7 +94,7 @@ object Chapter30Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch30_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၀ ကြိုတင်ပြင်ဆင်မှုနှင့် အရေးပေါ်အိတ်", "貼ってあります・置いておきます", "ပြက္ခဒိန်ကပ်ထားပုံနှင့် ငလျင်အရေးပေါ်အိတ် Slot"),
+            MediaSlot("ch30_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၀ ငလျင်အရေးပေါ်အိတ်နှင့် သတိပေးစာ ကြိုတင်ပြင်ဆင်မှု", "第30課 会話 • 非常袋は もう 準備して ありますか", "အိမ်ဝင်ပေါက်တွင် ရေနှင့်ဓာတ်မီးထည့်ထားသော အရေးပေါ်အိတ် (非常袋) ကြိုတင်ထားရှိကြောင်း မီလာက အဆောင်မှူးအား ပြသနေပုံ"),
             MediaSlot("ch30_kaiwa", MediaType.AUDIO, "အခန်း ၃０ 会話 အသံဖိုင်", "第30課 会話", "Chapter 30 Audio Slot", bundledRawName = "ch30_kaiwa"),
             MediaSlot("ch30_choukai", MediaType.AUDIO, "အခန်း ၃၀ 聴解 အသံဖိုင်", "第30課 聴解", "Chapter 30 Listening Slot", bundledRawName = "ch30_choukai")
         ),

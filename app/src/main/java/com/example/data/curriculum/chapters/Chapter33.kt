@@ -87,7 +87,7 @@ object Chapter33Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch33_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၃ ဂျပန်သတိပေးဆိုင်းဘုတ်များ", "立入禁止・使用中・非常口・駐輪禁止", "ဂျပန်လမ်းနှင့် အဆောက်အအုံဆိုင်းဘုတ် ခန်းဂျီးများ Slot"),
+            MediaSlot("ch33_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၃ လမ်းဘေး 駐輪禁止 (စက်ဘီးမရပ်ရ) ဆိုင်းဘုတ်", "第33課 会話 • これは 何と 読むんですか", "မီလာက လမ်းဘေးရှိ 「駐輪禁止」 ဆိုင်းဘုတ်၏ ဖတ်နည်းနှင့် အဓိပ္ပာယ်ကို ဝန်ထမ်းထံ မေးမြန်းသင်ယူနေပုံ"),
             MediaSlot("ch33_kaiwa", MediaType.AUDIO, "အခန်း ၃၃ 会話 အသံဖိုင်", "第33課 会話", "Chapter 33 Audio Slot", bundledRawName = "ch33_kaiwa")
         ),
         studyTipMm = "命令形 ကို မသုံးခင် ယဉ်ကျေးမှုကို သတိပြုပါ — သူငယ်ချင်းချင်း အားပေးရင် (頑張れ！) သုံးနိုင်ပေမဲ့ ပုံမှန်စကားပြောမှာ 「〜てください」သုံးတာ အကောင်းဆုံးပါ။"

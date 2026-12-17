@@ -101,7 +101,7 @@ object Chapter18Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch18_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၈ ဝါသနာနှင့် စွမ်းဆောင်နိုင်မှု", "趣味・できること イラスト", "စန္ဒရားတီးခြင်း၊ မြင်းစီးခြင်း၊ ဓာတ်ပုံရိုက်ခြင်း သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch18_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၈ နေ့လယ်နားချိန် ဝါသနာအကြောင်း ၃ ဦး စကားဝိုင်း", "第18課 会話 • 趣味は 何ですか", "ဆန်းတို့စ်၊ ယာမာဒနှင့် မီလာတို့ ၃ ဦး နေ့လယ်နားချိန်၌ ထမင်းဘူးများဖြင့် မြင်းပုံဓာတ်ပုံရိုက်ခြင်း ဝါသနာအကြောင်း ပျော်ရွှင်စွာ ပြောဆိုနေပုံ"),
             MediaSlot("ch18_kaiwa", MediaType.AUDIO, "အခန်း ၁၈ 会話 အသံဖိုင်", "第18課 会話", "Chapter 18 Audio Slot", bundledRawName = "ch18_kaiwa")
         ),
         studyTipMm = "「なかなか 〜ない」(တော်တော်နဲ့ မ〜ဘူး) ဟာ အငြင်းကြိယာနဲ့ပဲ အမြဲတွဲသုံးရပါတယ်!"

@@ -15,6 +15,11 @@ import com.example.model.BookPart
 import com.example.model.ChapterData
 import com.example.model.JlptLevel
 import com.example.model.KanjiGroupType
+import com.example.model.MediaType
+import com.example.ui.components.ChapterSceneCatalog
+import com.example.ui.components.SceneBackdrop
+import com.example.ui.components.SceneProp
+import com.example.ui.components.StoryCharacterId
 import com.example.util.FuriganaParser
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -214,5 +219,102 @@ class CurriculumIntegrityTest {
         assertTrue(modes.contains(AppThemeMode.LIGHT))
         assertTrue(modes.contains(AppThemeMode.DARK))
         assertTrue(modes.contains(AppThemeMode.SEPIA))
+    }
+
+    @Test
+    fun kaiwaScenesAndNarrativeAccuracyVerifiedForAll50Chapters() {
+        val chapters = ChapterRegistry.getAllBundledChapters()
+        val specs = ChapterSceneCatalog.getAllSpecs()
+        assertEquals(50, specs.size)
+        assertEquals((1..50).toList(), specs.map { it.chapterNumber })
+        assertEquals("Each chapter must use its own unique backdrop", 50, specs.map { it.backdrop }.toSet().size)
+
+        specs.forEach { spec ->
+            assertTrue("Ch ${spec.chapterNumber} spec badge blank", spec.badgeJp.isNotBlank())
+            assertTrue("Ch ${spec.chapterNumber} spec title blank", spec.titleMm.isNotBlank())
+            assertTrue("Ch ${spec.chapterNumber} spec caption blank", spec.captionMm.isNotBlank())
+            assertTrue("Ch ${spec.chapterNumber} actors empty", spec.actors.isNotEmpty())
+            assertFalse("Misspelled Gupta in Ch ${spec.chapterNumber} spec title", spec.titleMm.contains("ဂူပတာ"))
+            assertFalse("Misspelled Gupta in Ch ${spec.chapterNumber} spec caption", spec.captionMm.contains("ဂူပတာ"))
+        }
+
+        chapters.forEach { ch ->
+            val illust = ch.mediaSlots.firstOrNull { it.type == MediaType.ILLUSTRATION }
+            assertNotNull("Ch ${ch.chapterNumber} missing ILLUSTRATION slot", illust)
+            assertEquals("Ch ${ch.chapterNumber} missing bundledDrawable removal", null, illust!!.bundledDrawableName)
+            assertFalse("Ch ${ch.chapterNumber} illustration title still contains Slot", illust.titleMm.contains("Slot"))
+            assertFalse("Ch ${ch.chapterNumber} illustration caption still contains Slot", illust.captionMm.contains("Slot"))
+
+            val serializedText = buildString {
+                append(ch.titleMm).append(' ').append(ch.themeMm).append(' ').append(ch.teacherIntroMm).append(' ')
+                append(ch.kaiwa.contextMm).append(' ')
+                ch.grammarPoints.forEach { gp ->
+                    append(gp.explanationMm).append(' ')
+                    gp.examples.forEach { append(it.mm).append(' ') }
+                }
+                ch.kaiwa.lines.forEach { append(it.speakerMm).append(' ').append(it.mm).append(' ') }
+                ch.mediaSlots.forEach { append(it.titleMm).append(' ').append(it.captionMm).append(' ') }
+            }
+            assertFalse("Misspelled Gupta (ဂူပတာ) found in Ch ${ch.chapterNumber}", serializedText.contains("ဂူပတာ"))
+        }
+
+        // Strict "ဂူပုတ" verification in Ch 1 & Ch 25
+        val ch1Text = chapters[0].grammarPoints.flatMap { it.examples }.joinToString { it.mm }
+        assertTrue(ch1Text.contains("ဂူပုတ"))
+        val ch25 = chapters[24]
+        assertTrue(ch25.kaiwa.contextMm.contains("ဂူပုတ"))
+        assertTrue(ch25.kaiwa.lines.any { it.speakerMm == "ဂူပုတ" })
+
+        // Dining utensils & Ch 13-25 narrative overrides
+        val ch7 = ChapterSceneCatalog.getSpec(7)
+        assertEquals(SceneProp.COFFEE_AND_SPOON, ch7.prop)
+
+        val ch13 = ChapterSceneCatalog.getSpec(13)
+        assertEquals(SceneBackdrop.RESTAURANT_CASH_REGISTER, ch13.backdrop)
+
+        val ch14 = ChapterSceneCatalog.getSpec(14)
+        assertEquals(SceneBackdrop.TAXI_INTERIOR_STREET, ch14.backdrop)
+
+        val ch15 = ChapterSceneCatalog.getSpec(15)
+        assertEquals(SceneBackdrop.MOVIE_THEATER_LOBBY, ch15.backdrop)
+        assertTrue(chapters[14].kaiwa.contextMm.contains("ကြည့်ပြီးနောက်"))
+
+        val ch16 = ChapterSceneCatalog.getSpec(16)
+        assertEquals(SceneBackdrop.BANK_ATM_CORNER, ch16.backdrop)
+
+        val ch17 = ChapterSceneCatalog.getSpec(17)
+        assertEquals(SceneBackdrop.CLINIC_EXAM_ROOM, ch17.backdrop)
+        assertTrue(ch17.actors.any { it.id == StoryCharacterId.MATSUMOTO })
+        assertTrue(ch17.actors.any { it.id == StoryCharacterId.DOCTOR })
+
+        val ch18 = ChapterSceneCatalog.getSpec(18)
+        assertEquals(SceneBackdrop.LUNCH_BREAK_TABLE, ch18.backdrop)
+        assertEquals(3, ch18.actors.size)
+
+        val ch19 = ChapterSceneCatalog.getSpec(19)
+        assertEquals(SceneBackdrop.DINING_PARTY_CAKE, ch19.backdrop)
+        assertEquals(SceneProp.CAKE_PLATES_UTENSILS, ch19.prop)
+        assertTrue(ch19.captionMm.contains("ဝိတ်ချတာတော့ မနက်ဖြန်မှပဲ စတော့မယ်!"))
+
+        val ch20 = ChapterSceneCatalog.getSpec(20)
+        assertEquals(SceneBackdrop.CAMPUS_MT_FUJI_DREAM, ch20.backdrop)
+        assertTrue(ch20.actors.any { it.id == StoryCharacterId.TAWAPON })
+        assertTrue(ch20.actors.any { it.id == StoryCharacterId.KOBAYASHI })
+
+        val ch22 = ChapterSceneCatalog.getSpec(22)
+        assertEquals(SceneBackdrop.APARTMENT_INSPECTION, ch22.backdrop)
+        assertTrue(ch22.actors.any { it.id == StoryCharacterId.REAL_ESTATE })
+        assertTrue(ch22.actors.any { it.id == StoryCharacterId.WAN })
+
+        val ch23 = ChapterSceneCatalog.getSpec(23)
+        assertEquals(SceneBackdrop.LIBRARY_PHONE_SPLIT, ch23.backdrop)
+
+        val ch24 = ChapterSceneCatalog.getSpec(24)
+        assertEquals(SceneBackdrop.MOVING_BOXES_ROOM, ch24.backdrop)
+
+        val ch25Spec = ChapterSceneCatalog.getSpec(25)
+        assertEquals(SceneBackdrop.FAREWELL_IZAKAYA_PARTY, ch25Spec.backdrop)
+        assertTrue(ch25Spec.actors.any { it.id == StoryCharacterId.GUPTA })
+        assertTrue(ch25Spec.titleMm.contains("ဂူပုတ"))
     }
 }

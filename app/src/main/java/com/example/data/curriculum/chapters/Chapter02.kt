@@ -116,7 +116,7 @@ object Chapter02Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch02_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂ သရုပ်ဖော်ပုံ", "これ・それ・あれ の 位置関係", "ပြောသူနှင့် နားထောင်သူကြား အကွာအဝေးပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch02_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂ အိမ်နီးချင်း နှုတ်ဆက်လက်ဆောင်", "第2課 会話 • ほんの気持ちです", "အခန်း ၄၀၈ မှ မီလာက အိမ်နီးချင်း ယာမာဒစံထံ ကော်ဖီလက်ဆောင်ဘူးလေး ပေး၍ နှုတ်ဆက်နေပုံ"),
             MediaSlot("ch02_kaiwa", MediaType.AUDIO, "အခန်း ၂ 会話 အသံဖိုင်", "第2課 会話", "Chapter 2 Audio Slot", bundledRawName = "ch02_kaiwa")
         ),
         studyTipMm = "「そうですか」ကို အသံမြှင့်မေးရင် 'ဟုတ်လား?'၊ အသံချပြောရင် 'ဪ... အဲလိုလား (နားလည်ပြီ)' လို့ အဓိပ္ပာယ်ထွက်ပါတယ်။"

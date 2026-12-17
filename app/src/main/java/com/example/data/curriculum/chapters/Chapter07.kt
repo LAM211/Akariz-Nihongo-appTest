@@ -107,7 +107,7 @@ object Chapter07Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch07_illust_1", MediaType.ILLUSTRATION, "အခန်း ၇ အပေးအယူနှင့် ဧည့်ဝတ်ပြုခြင်း", "あげます・もらいます の 矢印", "ပေးသူနှင့် ယူသူ ဦးတည်ချက်ပြ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch07_illust_1", MediaType.ILLUSTRATION, "အခန်း ၇ ယာမာဒအိမ် ဧည့်ခံစားပွဲနှင့် ဇွန်းလက်ဆောင်", "第7課 会話 • この スプーン、すてきですね", "ယာမာဒ တိုမိုကိုက မီလာ့အား ကော်ဖီခွက်နှင့် ဇွန်းလှလှလေးဖြင့် ဧည့်ခံစဉ် မီလာက ဇွန်းကို ချီးကျူးနေပုံ"),
             MediaSlot("ch07_kaiwa", MediaType.AUDIO, "အခန်း ၇ 会話 အသံဖိုင်", "第7課 会話", "Chapter 7 Audio Slot", bundledRawName = "ch07_kaiwa")
         ),
         studyTipMm = "もう 食べましたか ကို 'No' ဖြေရင် 「いいえ、まだです」လို့ပဲ ဖြေရမယ်နော်!"

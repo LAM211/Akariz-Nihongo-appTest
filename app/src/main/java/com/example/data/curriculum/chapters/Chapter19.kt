@@ -100,7 +100,7 @@ object Chapter19Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch19_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၉ ဆူမိုနှင့် ဝိတ်ချစားသောက်ပွဲ", "相撲・ダイエットの 会話", "မီလာနှင့် မဆွတ်မိုတိုတို့ စားသောက်ပွဲ စကားဝိုင်း Slot"),
+            MediaSlot("ch19_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၉ မဆွတ်မိုတိုမိသားစုနှင့် မီလာတို့ ကိတ်မုန့်စားသောက်ပွဲ", "第19課 会話 • ダイエットは 明日から します", "ဪ ဒီကိတ်မုန့်လေး အရသာရှိမယ့်ပုံပဲ။ ဝိတ်ချတာတော့ မနက်ဖြန်မှပဲ စတော့မယ်! — မဆွတ်မိုတိုမိသားစုနှင့် မီလာတို့ ထမင်းစားပွဲမြင်ကွင်း"),
             MediaSlot("ch19_kaiwa", MediaType.AUDIO, "အခန်း ၁၉ 会話 အသံဖိုင်", "第19課 会話", "Chapter 19 Audio Slot", bundledRawName = "ch19_kaiwa")
         ),
         studyTipMm = "「いい」→「よく なります」ဖြစ်တာကို မမေ့ပါနဲ့! (例: 体調が よく なりました - ကျန်းမာရေး ကောင်းလာပြီ)"

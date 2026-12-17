@@ -111,7 +111,7 @@ object Chapter26Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch26_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၆ ဂျပန်အမှိုက်ခွဲပစ်စနစ်", "ごみの 分別イラスト (燃える・瓶・缶)", "မီးရှို့အမှိုက်နှင့် ပုလင်းသံဘူး ခွဲခြားပစ်ပုံ Slot"),
+            MediaSlot("ch26_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၆ တိုက်ခန်းအမှိုက်ခွဲပစ်နည်း မေးမြန်းခြင်း", "第26課 会話 • ごみの 出し方", "မီလာက အမှိုက်ထုတ်ပစ်မည့်နေရာနှင့် မီးရှို့အမှိုက် / ပုလင်းသံဘူး ခွဲပစ်ရမည့်နေ့များကို အဆောင်မှူးထံ မေးမြန်းနေပုံ"),
             MediaSlot("ch26_kaiwa", MediaType.AUDIO, "အခန်း ၂၆ 会話 အသံဖိုင်", "第26課 会話", "Chapter 26 Audio Slot", bundledRawName = "ch26_kaiwa")
         ),
         studyTipMm = "「〜んです」ကို စာရေးတဲ့အခါ 「〜のです」လို့ ရေးလေ့ရှိပြီး စကားပြောမှာ 「〜んです」လို့ သုံးပါတယ်။"

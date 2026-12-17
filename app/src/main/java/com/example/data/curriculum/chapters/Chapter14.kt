@@ -103,7 +103,7 @@ object Chapter14Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch14_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၄ တက္ကစီလမ်းညွှန်နှင့် て-Form", "タクシーの 道案内 / て形グループ表", "မီးပွိုင့် ညာကွေ့/တည့်တည့်သွား လမ်းညွှန်မြင်ကွင်း Slot"),
+            MediaSlot("ch14_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၄ တက္ကစီအတွင်း လမ်းညွှန်ပြောဆိုခြင်း", "第14課 会話 • みどり町まで お願いします", "ကာရီနာက တက္ကစီနောက်ခန်းမှ စီးနင်းလိုက်ပါရင်း မီးပွိုင့်တွင် ညာကွေ့၍ ပန်းဆိုင်ရှေ့ရပ်ပေးရန် ယာဉ်မောင်းကို လမ်းညွှန်နေပုံ"),
             MediaSlot("ch14_kaiwa", MediaType.AUDIO, "အခန်း ၁၄ 会話 အသံဖိုင်", "第14課 会話", "Chapter 14 Audio Slot", bundledRawName = "ch14_kaiwa")
         ),
         studyTipMm = "て-Form သီချင်း/ကာရန် (い・ち・り → って၊ み・び・に → んで၊ き → いて၊ ぎ → いで၊ し → して) ကို နှုတ်တိုက်ကျက်ထားရင် ဘယ်တော့မှ မမေ့တော့ပါဘူး!"

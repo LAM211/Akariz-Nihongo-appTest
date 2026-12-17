@@ -87,7 +87,7 @@ object Chapter37Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch37_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၇ ခန်ဆိုင်းလေဆိပ်နှင့် Passive ဝါကျ", "関西空港・受身表現 イラスト", "ခန်ဆိုင်းလေဆိပ် မြေဖို့ကျွန်းပုံနှင့် Passive ဖြစ်ရပ်များ Slot"),
+            MediaSlot("ch37_illust_1", MediaType.ILLUSTRATION, "အခန်း ၃၇ ပင်လယ်ပေါ်တွင် တည်ဆောက်ထားသော ခန်ဆိုင်းလေဆိပ်", "第37課 会話 • 関西空港は 海の 上に 造られました", "မီလာနှင့် မဆွတ်မိုတိုတို့ ပင်လယ်ပေါ်ရှိ မြေဖို့ကျွန်း ခန်ဆိုင်းအပြည်ပြည်ဆိုင်ရာလေဆိပ်နှင့် လေယာဉ်များအကြောင်း စကားပြောနေပုံ"),
             MediaSlot("ch37_kaiwa", MediaType.AUDIO, "အခန်း ၃၇ 会話 အသံဖိုင်", "第37課 会話", "Chapter 37 Audio Slot", bundledRawName = "ch37_kaiwa")
         ),
         studyTipMm = "မိုးမိတာကို 「雨が降りました」(မိုးရွာတယ်) အစား 「雨に 降られました」(မိုးမိခံရတယ်) လို့ ဂျပန်တွေက 受身形 နဲ့ ပြောတတ်တာကို မှတ်ထားပါ။"

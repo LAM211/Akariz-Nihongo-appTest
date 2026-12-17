@@ -85,7 +85,7 @@ object Chapter28Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch28_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၈ တစ်ပြိုင်နက်ပြုလုပ်ခြင်း", "〜ながら (音楽を 聞きながら 勉強する)", "နားကြပ်တပ်၍ စာလေ့လာနေပုံနှင့် အားကစားကလပ် Slot"),
+            MediaSlot("ch28_illust_1", MediaType.ILLUSTRATION, "အခန်း ၂၈ အားကစားကလပ် ရေကူးအလေ့အကျင့် စကားဝိုင်း", "第28課 会話 • スポーツクラブへ 泳ぎに 行くんです", "မီလာက ဈေးသက်သာပြီး အိမ်နှင့်နီးသည့် အားကစားကလပ်သို့ တစ်ပတ် ၂ ကြိမ် ရေကူးသွားလေ့ရှိကြောင်း အိုဂါဝါအား ပြောပြနေပုံ"),
             MediaSlot("ch28_kaiwa", MediaType.AUDIO, "အခန်း ၂၈ 会話 အသံဖိုင်", "第28課 会話", "Chapter 28 Audio Slot", bundledRawName = "ch28_kaiwa")
         ),
         studyTipMm = "「それで」(ဒါ့ကြောင့် - ရလဒ်ပြ) နဲ့ 「それに」(အဲဒီအပြင် - ထပ်ပေါင်းပြ) စကားဆက်နှစ်ခုကို မမှားအောင် ခွဲမှတ်ပါ!"

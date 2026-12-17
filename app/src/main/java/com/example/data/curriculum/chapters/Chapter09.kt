@@ -102,7 +102,7 @@ object Chapter09Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch09_illust_1", MediaType.ILLUSTRATION, "အခန်း ၉ ကြိုက်/တော်/နားလည် အတိုင်းအတာပြပုံ", "よく・だいたい・少し・あまり・全然", "နားလည်မှုနှင့် အကြိုက်အတိုင်းအတာ ဇယားပုံ Slot"),
+            MediaSlot("ch09_illust_1", MediaType.ILLUSTRATION, "အခန်း ၉ ဂီတဖျော်ဖြေပွဲ ဖိတ်ခေါ်မှုနှင့် ငြင်းပယ်ခြင်း", "第9課 会話 • 残念ですが…", "ခိမုရက ဂီတပွဲအတူသွားရန် ဖိတ်သော်လည်း မီလာက သူငယ်ချင်းနှင့် ချိန်းထား၍ ယဉ်ကျေးစွာ တောင်းပန်နေပုံ"),
             MediaSlot("ch09_kaiwa", MediaType.AUDIO, "အခန်း ၉ 会話 အသံဖိုင်", "第9課 会話", "Chapter 9 Audio Slot", bundledRawName = "ch09_kaiwa")
         ),
         studyTipMm = "ဂျပန်လူမျိုးတွေဟာ တိုက်ရိုက် 'မသွားဘူး (行きません)' လို့ မငြင်းဘဲ 「ちょっと…」ဒါမှမဟုတ် 「残念ですが…」လို့ နူးညံ့စွာ ငြင်းလေ့ရှိပါတယ်။"

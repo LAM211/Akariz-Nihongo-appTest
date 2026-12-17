@@ -103,7 +103,7 @@ object Chapter11Provider : ChapterProvider {
             )
         ),
         mediaSlots = listOf(
-            MediaSlot("ch11_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၁ အရေအတွက် ရေတွက်ပုံဇယား", "助数詞イラスト (つ・人・台・枚)", "ပစ္စည်းအမျိုးအစားအလိုက် ရေတွက်ပုံ သရုပ်ဖော်ပုံ Slot"),
+            MediaSlot("ch11_illust_1", MediaType.ILLUSTRATION, "အခန်း ၁၁ စာတိုက်တွင် သြစတြေးလျသို့ ပါဆယ်ပို့ခြင်း", "第11課 会話 • これ、お願いします", "ဝမ်က စာတိုက်ဝန်ထမ်းထံ သြစတြေးလျသို့ လေကြောင်းချောစာ (၃,၀၀၀ ယန်း၊ ၇ ရက်) ဖြင့် ပါဆယ်ပို့နေပုံ"),
             MediaSlot("ch11_kaiwa", MediaType.AUDIO, "အခန်း ၁၁ 会話 အသံဖိုင်", "第11課 会話", "Chapter 11 Audio Slot", bundledRawName = "ch11_kaiwa")
         ),
         studyTipMm = "4人 (よにん)၊ 4つ (よっつ)၊ 4枚 (よんまい) စတဲ့ '၄' ဂဏန်း အသံထွက်ကွဲလွဲပုံကို သတိထားမှတ်ပါ။"
